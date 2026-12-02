@@ -12,6 +12,7 @@ This guide is for the people who write and edit the content of the site. In wp-a
 | SEO dashboard | **SEO → Dashboard** | Administrators, editors, authors |
 | Redirects and 404 log | **SEO → Redirects** | Administrators, editors |
 | Settings, tools, bulk editor | **SEO → Settings** | Administrators |
+| Data API and API keys | **SEO → API keys** | Administrators |
 
 ## 2 The SEO panel
 
@@ -144,3 +145,57 @@ The tab **Import and export** downloads all redirects as a CSV file with the col
 **IndexNow.** Off by default. When an administrator turns it on, OryxSEO tells IndexNow search engines about published, changed and removed items, 30 seconds after the change. A local or test site never sends: the log shows "skipped".
 
 **Breadcrumbs.** Add the block **Breadcrumbs (OryxSEO)**, the shortcode `[oryxseo_breadcrumbs]` or the PHP function `oryxseo_breadcrumbs_html()` to the theme. The BreadcrumbList schema is always in the page head.
+
+## 7 The data API (SEO → API keys)
+
+The data API lets another service read the SEO data of the site, for example a dashboard or a reporting tool. It can only read. It is off by default. Only administrators can open **SEO → API keys**. The developers of the service find the details in [api.md](api.md).
+
+![The API keys screen](img/api-keys.png)
+
+### 7.1 Turn on the data API
+
+1. Go to **SEO → API keys**.
+2. Select **Turn on the read-only data API**.
+3. Select **Save**. The screen shows the address of the API.
+
+While the API is off, its addresses do not exist and no key works. Turn it off when no service uses it.
+
+### 7.2 Make a key
+
+1. Under **Add a key**, type a name: the name of the service that uses the key.
+2. Select the scopes. Select only the scopes that the service needs:
+   - **SEO data** (`seo:read`): items, terms, scores, the dashboard figures, the link index, the sitemaps.
+   - **Redirects and 404 log** (`redirects:read`): the redirects and the 404 log. The 404 log can hold addresses that visitors typed.
+   - **Settings** (`settings:read`): the settings that are not secret.
+3. Optional: type an expiry date. The key stops at the end of that day.
+4. Optional: type the addresses of the service, one IP address or range on each line, for example `203.0.113.10` or `203.0.113.0/24`. Then the key works only from these addresses.
+5. Select **Make the key**.
+6. Select **Copy the key**. Give the key to the service in a safe way, for example in its secret store. Do not send it in an e-mail or a chat.
+
+**CAUTION:** OryxSEO shows the key only one time. It does not store the key. If you lose it, select **Roll** in the list.
+
+### 7.3 The list of keys
+
+| Column | Contents |
+|---|---|
+| Name | The name, the date and the user who made the key |
+| Key | The start of the key, for example `oryxseo_1a2b3c4d_…`. The rest is secret |
+| Scopes | What the key can read |
+| Allowed addresses | "All", or the addresses that can use the key |
+| Expires | "Never", or the last day |
+| Last used | The time of the last request (it changes at most one time in 5 minutes) |
+| Requests | The number of requests |
+| Status | Active, Expired or Revoked |
+
+| Button | Result |
+|---|---|
+| **Edit** | Change the name, the scopes, the expiry date or the addresses. The key stays the same |
+| **Roll** | Make a new key for the same entry. The old key stops at once. Copy the new key |
+| **Revoke** | Stop the key at once. It stays in the list |
+| **Delete** | Stop the key and remove it from the list |
+
+### 7.4 Last events
+
+The list shows the last 50 events: a key was made, changed, rolled, revoked or deleted; a key was used from a new address for the first time; an address was blocked after 20 failed logins in 10 minutes. The list has no addresses and no secrets.
+
+When a key is used from a new address that you do not expect, roll or revoke the key.

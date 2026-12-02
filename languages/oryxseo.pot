@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: OryxSEO 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/RuffBudda/oryxseo/issues\n"
+"Project-Id-Version: OryxSEO 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/oryxseo\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T07:20:54+00:00\n"
+"POT-Creation-Date: 2026-12-02T08:39:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: oryxseo\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: oryxseo.php
-msgid "SEO for WordPress: editor panel with SEO and readability analysis, titles, meta descriptions, schema, social cards, XML sitemaps, redirects, IndexNow and internal links. No AI."
+msgid "SEO for WordPress: editor panel with SEO and readability analysis, titles, meta descriptions, schema, social cards, XML sitemaps, redirects, IndexNow, internal links and a read-only data API. No AI."
 msgstr ""
 
 #. Author of the plugin
@@ -176,7 +176,6 @@ msgid "Write 120 to 156 characters."
 msgstr ""
 
 #: includes/admin.php:414
-#: includes/classic.php:91
 #: includes/classic.php:92
 #: assets/js/editor.js:563
 #: assets/js/editor.js:564
@@ -287,6 +286,458 @@ msgstr ""
 msgid "Default for this taxonomy (%s)"
 msgstr ""
 
+#: includes/api-keys-admin.php:18
+#: includes/api-keys-admin.php:217
+#: includes/api-keys-admin.php:261
+msgid "API keys"
+msgstr ""
+
+#: includes/api-keys-admin.php:64
+#: includes/compat.php:73
+#: includes/dashboard.php:60
+#: includes/dashboard.php:92
+#: includes/redirects-admin.php:37
+#: includes/redirects-admin.php:54
+#: includes/settings.php:91
+#: includes/settings.php:216
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/api-keys-admin.php:76
+msgid "The data API is on."
+msgstr ""
+
+#: includes/api-keys-admin.php:76
+msgid "The data API is off. Its addresses do not exist now."
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/api-keys-admin.php:82
+#: includes/api-keys-admin.php:133
+#: includes/redirects-admin.php:83
+#: includes/redirects-admin.php:132
+#, php-format
+msgid "Not saved: %s"
+msgstr ""
+
+#. translators: %s: name of a key.
+#: includes/api-keys-admin.php:86
+#, php-format
+msgid "Key \"%s\" saved. Its secret did not change."
+msgstr ""
+
+#. translators: %s: name of a key.
+#: includes/api-keys-admin.php:92
+#, php-format
+msgid "Key \"%s\" revoked. It stops at once."
+msgstr ""
+
+#: includes/api-keys-admin.php:96
+msgid "Key deleted."
+msgstr ""
+
+#: includes/api-keys-admin.php:99
+#: includes/api-keys-admin.php:129
+#: includes/redirects-admin.php:172
+msgid "Unknown action."
+msgstr ""
+
+#: includes/api-keys-admin.php:121
+msgid "This form was already sent. No key was made. Use the list below."
+msgstr ""
+
+#. translators: %s: name of a key.
+#: includes/api-keys-admin.php:139
+#, php-format
+msgid "Key \"%s\" made."
+msgstr ""
+
+#. translators: %s: name of a key.
+#: includes/api-keys-admin.php:141
+#, php-format
+msgid "Key \"%s\" has a new secret. The old secret stopped."
+msgstr ""
+
+#: includes/api-keys-admin.php:177
+msgid "Key made"
+msgstr ""
+
+#: includes/api-keys-admin.php:178
+msgid "Key changed"
+msgstr ""
+
+#: includes/api-keys-admin.php:179
+msgid "New secret (rolled)"
+msgstr ""
+
+#: includes/api-keys-admin.php:180
+msgid "Key revoked"
+msgstr ""
+
+#: includes/api-keys-admin.php:181
+msgid "Key deleted"
+msgstr ""
+
+#: includes/api-keys-admin.php:182
+msgid "First use from a new address"
+msgstr ""
+
+#: includes/api-keys-admin.php:183
+msgid "Many failed logins: address blocked for 10 minutes"
+msgstr ""
+
+#: includes/api-keys-admin.php:196
+#: includes/redirects-admin.php:318
+msgid "Active"
+msgstr ""
+
+#: includes/api-keys-admin.php:197
+msgid "Expired"
+msgstr ""
+
+#: includes/api-keys-admin.php:198
+msgid "Revoked"
+msgstr ""
+
+#: includes/api-keys-admin.php:206
+#: includes/dashboard.php:44
+#: includes/redirects-admin.php:217
+#: includes/settings.php:324
+msgid "You do not have permission to see this page."
+msgstr ""
+
+#: includes/api-keys-admin.php:222
+msgid "The data API lets another service (for example a dashboard or a reporting tool) read the SEO data of this site. It can only read: it cannot change anything. Each service needs its own key."
+msgstr ""
+
+#: includes/api-keys-admin.php:222
+msgid "Read the API documentation"
+msgstr ""
+
+#: includes/api-keys-admin.php:222
+#: includes/dashboard.php:852
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/api-keys-admin.php:227
+msgid "Copy the key now. OryxSEO shows it only one time and does not store it."
+msgstr ""
+
+#: includes/api-keys-admin.php:227
+msgid "Put it in the secret store of the service that uses it."
+msgstr ""
+
+#: includes/api-keys-admin.php:228
+msgid "The new API key"
+msgstr ""
+
+#: includes/api-keys-admin.php:229
+msgid "Copied."
+msgstr ""
+
+#: includes/api-keys-admin.php:229
+msgid "Select the key and copy it with the keyboard."
+msgstr ""
+
+#: includes/api-keys-admin.php:229
+msgid "Copy the key"
+msgstr ""
+
+#: includes/api-keys-admin.php:234
+#: includes/api-keys-admin.php:236
+msgid "Data API"
+msgstr ""
+
+#: includes/api-keys-admin.php:237
+msgid "Turn on the read-only data API"
+msgstr ""
+
+#: includes/api-keys-admin.php:238
+msgid "Off by default. While it is off, the addresses of the API do not exist and no key works."
+msgstr ""
+
+#: includes/api-keys-admin.php:240
+#: includes/settings.php:491
+msgid "Address:"
+msgstr ""
+
+#: includes/api-keys-admin.php:242
+msgid "This site does not use HTTPS. The API answers only requests over HTTPS (and requests from this server itself)."
+msgstr ""
+
+#. translators: %s: title of an item.
+#: includes/api-keys-admin.php:246
+#: includes/settings.php:629
+#: includes/settings.php:644
+msgid "Save"
+msgstr ""
+
+#: includes/api-keys-admin.php:250
+msgid "Keys"
+msgstr ""
+
+#: includes/api-keys-admin.php:252
+msgid "The data API is off. The keys do not work until you turn it on."
+msgstr ""
+
+#: includes/api-keys-admin.php:255
+msgid "No keys yet."
+msgstr ""
+
+#: includes/api-keys-admin.php:262
+#: includes/api-keys-admin.php:327
+#: includes/settings.php:442
+msgid "Name"
+msgstr ""
+
+#: includes/api-keys-admin.php:262
+#: includes/api-keys-admin.php:349
+msgid "Key"
+msgstr ""
+
+#: includes/api-keys-admin.php:262
+#: includes/api-keys-admin.php:328
+msgid "Scopes"
+msgstr ""
+
+#: includes/api-keys-admin.php:262
+msgid "Allowed addresses"
+msgstr ""
+
+#: includes/api-keys-admin.php:262
+msgid "Expires"
+msgstr ""
+
+#: includes/api-keys-admin.php:262
+msgid "Last used"
+msgstr ""
+
+#: includes/api-keys-admin.php:262
+msgid "Requests"
+msgstr ""
+
+#: includes/api-keys-admin.php:262
+#: includes/dashboard.php:491
+#: includes/redirects-admin.php:318
+msgid "Status"
+msgstr ""
+
+#: includes/api-keys-admin.php:262
+#: includes/redirects-admin.php:354
+#: includes/redirects-admin.php:395
+#: includes/redirects-admin.php:431
+msgid "Actions"
+msgstr ""
+
+#. translators: 1: date, 2: user name.
+#: includes/api-keys-admin.php:276
+#, php-format
+msgid "Made %1$s by %2$s"
+msgstr ""
+
+#. translators: 1: date, 2: user name.
+#: includes/api-keys-admin.php:276
+msgid "a deleted user"
+msgstr ""
+
+#: includes/api-keys-admin.php:279
+msgid "All"
+msgstr ""
+
+#: includes/api-keys-admin.php:280
+#: includes/api-keys-admin.php:281
+msgid "Never"
+msgstr ""
+
+#. translators: %s: source URL of a redirect.
+#: includes/api-keys-admin.php:291
+#: includes/redirects-admin.php:362
+msgid "Edit"
+msgstr ""
+
+#. translators: %s: name of a key.
+#: includes/api-keys-admin.php:293
+#, php-format
+msgid "Make a new secret for \"%s\"? The old secret stops at once."
+msgstr ""
+
+#: includes/api-keys-admin.php:294
+msgid "Roll"
+msgstr ""
+
+#. translators: %s: name of a key.
+#: includes/api-keys-admin.php:296
+#, php-format
+msgid "Revoke \"%s\"? It stops at once and cannot be used again."
+msgstr ""
+
+#: includes/api-keys-admin.php:297
+msgid "Revoke"
+msgstr ""
+
+#. translators: %s: name of a key.
+#: includes/api-keys-admin.php:300
+#, php-format
+msgid "Delete \"%s\"? It stops at once and leaves the list."
+msgstr ""
+
+#: includes/api-keys-admin.php:301
+msgid "Delete"
+msgstr ""
+
+#: includes/api-keys-admin.php:319
+msgid "Edit the key"
+msgstr ""
+
+#: includes/api-keys-admin.php:319
+msgid "Add a key"
+msgstr ""
+
+#: includes/api-keys-admin.php:322
+msgid "The secret does not change. To get a new secret, select \"Roll\" in the list."
+msgstr ""
+
+#: includes/api-keys-admin.php:327
+msgid "What uses the key, for example \"Reporting dashboard\"."
+msgstr ""
+
+#: includes/api-keys-admin.php:332
+msgid "Give each key only the scopes that its service needs."
+msgstr ""
+
+#: includes/api-keys-admin.php:333
+msgid "Expiry date (optional)"
+msgstr ""
+
+#: includes/api-keys-admin.php:333
+msgid "The key stops at the end of this day (time zone of the site). Empty: no expiry date."
+msgstr ""
+
+#: includes/api-keys-admin.php:334
+msgid "Allowed addresses (optional)"
+msgstr ""
+
+#: includes/api-keys-admin.php:334
+msgid "One IP address or CIDR range on each line, for example 203.0.113.10 or 2001:db8::/32. Empty: each address can use the key."
+msgstr ""
+
+#: includes/api-keys-admin.php:336
+msgid "Save the changes"
+msgstr ""
+
+#: includes/api-keys-admin.php:336
+msgid "Make the key"
+msgstr ""
+
+#: includes/api-keys-admin.php:338
+#: includes/dashboard.php:450
+#: includes/redirects-admin.php:323
+msgid "Cancel"
+msgstr ""
+
+#: includes/api-keys-admin.php:345
+#: includes/api-keys-admin.php:349
+#: includes/settings.php:503
+msgid "Last events"
+msgstr ""
+
+#: includes/api-keys-admin.php:345
+msgid "The last 50 events. The list has no addresses and no secrets. A developer can send the events to an activity log with the actions of OryxSEO."
+msgstr ""
+
+#: includes/api-keys-admin.php:347
+#: includes/settings.php:505
+msgid "None yet."
+msgstr ""
+
+#: includes/api-keys-admin.php:349
+#: includes/settings.php:507
+msgid "Time"
+msgstr ""
+
+#: includes/api-keys-admin.php:349
+msgid "Event"
+msgstr ""
+
+#: includes/api-keys-admin.php:349
+msgid "Details"
+msgstr ""
+
+#: includes/api-keys.php:40
+msgid "SEO data"
+msgstr ""
+
+#: includes/api-keys.php:40
+msgid "Items, terms, scores, the dashboard summary, the link index and the sitemaps."
+msgstr ""
+
+#: includes/api-keys.php:41
+msgid "Redirects and 404 log"
+msgstr ""
+
+#: includes/api-keys.php:41
+msgid "The redirects and the 404 log. The 404 log can hold addresses that visitors typed."
+msgstr ""
+
+#: includes/api-keys.php:42
+#: includes/dashboard.php:19
+#: includes/dashboard.php:838
+msgid "Settings"
+msgstr ""
+
+#: includes/api-keys.php:42
+msgid "The settings that are not secret: content types, title templates, organisation data. Never the IndexNow key."
+msgstr ""
+
+#: includes/api-keys.php:179
+msgid "Type a name for the key, for example the name of the service that uses it."
+msgstr ""
+
+#: includes/api-keys.php:183
+msgid "Select one or more scopes."
+msgstr ""
+
+#: includes/api-keys.php:190
+msgid "The expiry date is not valid. Use the format YYYY-MM-DD."
+msgstr ""
+
+#: includes/api-keys.php:194
+msgid "The expiry date must be in the future."
+msgstr ""
+
+#. translators: %s: the text that is not an address.
+#: includes/api-keys.php:216
+#, php-format
+msgid "This is not an IP address or a CIDR range: %s"
+msgstr ""
+
+#. translators: %d: maximum number.
+#: includes/api-keys.php:222
+#, php-format
+msgid "Type %d addresses or ranges or less."
+msgstr ""
+
+#. translators: %d: maximum number of keys.
+#: includes/api-keys.php:360
+#, php-format
+msgid "The maximum of %d keys is reached. Delete a key that you do not use."
+msgstr ""
+
+#: includes/api-keys.php:405
+#: includes/api-keys.php:439
+#: includes/api-keys.php:465
+#: includes/api-keys.php:492
+msgid "This key does not exist any more."
+msgstr ""
+
+#: includes/api-keys.php:408
+msgid "A revoked key cannot be changed. Make a new key."
+msgstr ""
+
+#: includes/api-keys.php:442
+msgid "A revoked key cannot get a new secret. Make a new key."
+msgstr ""
+
 #: includes/breadcrumbs.php:38
 msgid "Breadcrumbs"
 msgstr ""
@@ -298,6 +749,10 @@ msgstr ""
 
 #: includes/breadcrumbs.php:59
 msgid "The path from the home page to this page. Uses the breadcrumbs titles from the SEO panel."
+msgstr ""
+
+#: includes/classic.php:91
+msgid "Keyphrase"
 msgstr ""
 
 #: includes/classic.php:92
@@ -313,7 +768,9 @@ msgstr ""
 
 #: includes/classic.php:95
 #: includes/classic.php:96
-msgid "Google preview"
+#: assets/js/editor.js:354
+#: assets/js/editor.js:567
+msgid "Search result preview"
 msgstr ""
 
 #: includes/classic.php:103
@@ -403,16 +860,6 @@ msgstr ""
 msgid "Dismiss this notice"
 msgstr ""
 
-#: includes/compat.php:73
-#: includes/dashboard.php:60
-#: includes/dashboard.php:92
-#: includes/redirects-admin.php:37
-#: includes/redirects-admin.php:54
-#: includes/settings.php:91
-#: includes/settings.php:216
-msgid "You do not have permission to do this."
-msgstr ""
-
 #: includes/dashboard.php:17
 #: includes/dashboard.php:46
 msgid "SEO dashboard"
@@ -434,17 +881,6 @@ msgstr ""
 #: includes/dashboard.php:19
 #: includes/settings.php:330
 msgid "SEO settings"
-msgstr ""
-
-#: includes/dashboard.php:19
-#: includes/dashboard.php:838
-msgid "Settings"
-msgstr ""
-
-#: includes/dashboard.php:44
-#: includes/redirects-admin.php:217
-#: includes/settings.php:324
-msgid "You do not have permission to see this page."
 msgstr ""
 
 #. translators: %d: number of items.
@@ -565,11 +1001,6 @@ msgstr ""
 msgid "Analyse all content"
 msgstr ""
 
-#: includes/dashboard.php:450
-#: includes/redirects-admin.php:323
-msgid "Cancel"
-msgstr ""
-
 #: includes/dashboard.php:451
 msgid "Also analyse items that have scores"
 msgstr ""
@@ -605,11 +1036,6 @@ msgstr ""
 
 #: includes/dashboard.php:475
 msgid "Each save updates the links in the text of its item. The rebuild also reads listings, archive pages and menus."
-msgstr ""
-
-#: includes/dashboard.php:491
-#: includes/redirects-admin.php:318
-msgid "Status"
 msgstr ""
 
 #: includes/dashboard.php:493
@@ -986,10 +1412,6 @@ msgstr ""
 msgid "Quick links"
 msgstr ""
 
-#: includes/dashboard.php:852
-msgid "(opens in a new tab)"
-msgstr ""
-
 #: includes/data.php:185
 #: includes/data.php:1405
 #: assets/js/breadcrumbs-block.js:22
@@ -1266,13 +1688,6 @@ msgstr ""
 msgid "451 Unavailable for legal reasons"
 msgstr ""
 
-#. translators: %s: error message.
-#: includes/redirects-admin.php:83
-#: includes/redirects-admin.php:132
-#, php-format
-msgid "Not saved: %s"
-msgstr ""
-
 #. translators: %s: the redirect, for example "/old/ → /new/".
 #: includes/redirects-admin.php:92
 #, php-format
@@ -1313,10 +1728,6 @@ msgstr ""
 #: includes/redirects-admin.php:166
 #, php-format
 msgid "Import: %1$d added, %2$d updated, %3$d with errors."
-msgstr ""
-
-#: includes/redirects-admin.php:172
-msgid "Unknown action."
 msgstr ""
 
 #. translators: %d: number of redirects.
@@ -1439,10 +1850,6 @@ msgid "Note"
 msgstr ""
 
 #: includes/redirects-admin.php:318
-msgid "Active"
-msgstr ""
-
-#: includes/redirects-admin.php:318
 #: includes/redirects-admin.php:359
 msgid "Off"
 msgstr ""
@@ -1497,12 +1904,6 @@ msgstr ""
 msgid "Last hit"
 msgstr ""
 
-#: includes/redirects-admin.php:354
-#: includes/redirects-admin.php:395
-#: includes/redirects-admin.php:431
-msgid "Actions"
-msgstr ""
-
 #. translators: %s: source URL of a redirect.
 #: includes/redirects-admin.php:358
 #, php-format
@@ -1511,11 +1912,6 @@ msgstr ""
 
 #: includes/redirects-admin.php:359
 msgid "Regex"
-msgstr ""
-
-#. translators: %s: source URL of a redirect.
-#: includes/redirects-admin.php:362
-msgid "Edit"
 msgstr ""
 
 #: includes/redirects-admin.php:365
@@ -1700,56 +2096,56 @@ msgstr ""
 msgid "The maximum of %d regex redirects is reached."
 msgstr ""
 
-#: includes/redirects.php:342
+#: includes/redirects.php:343
 msgid "Loop: the destination matches the regex source itself."
 msgstr ""
 
-#: includes/redirects.php:349
+#: includes/redirects.php:350
 msgid "Loop: the destination is the same as the source."
 msgstr ""
 
 #. translators: %s: a list of URLs with arrows.
-#: includes/redirects.php:360
+#: includes/redirects.php:361
 #, php-format
 msgid "Loop: %s."
 msgstr ""
 
 #. translators: %s: a list of URLs with arrows.
-#: includes/redirects.php:366
+#: includes/redirects.php:367
 #, php-format
 msgid "Chain: %s. Point the redirect to the last URL to save a step."
 msgstr ""
 
 #. translators: 1: source URL of another redirect, 2: source URL of this redirect.
-#: includes/redirects.php:370
+#: includes/redirects.php:371
 #, php-format
 msgid "Chain: %1$s already redirects to %2$s. That redirect now has two steps."
 msgstr ""
 
 #. translators: %d: post ID.
-#: includes/redirects.php:601
+#: includes/redirects.php:602
 #, php-format
 msgid "The URL changed (item #%d)."
 msgstr ""
 
 #. translators: %s: title of an item.
-#: includes/redirects.php:621
+#: includes/redirects.php:622
 #, php-format
 msgid "\"%s\" went to the trash."
 msgstr ""
 
-#: includes/redirects.php:656
+#: includes/redirects.php:657
 msgid "The file is larger than 1 MB."
 msgstr ""
 
 #. translators: %d: number of rows.
-#: includes/redirects.php:672
+#: includes/redirects.php:673
 #, php-format
 msgid "Stopped after %d rows."
 msgstr ""
 
 #. translators: 1: line number, 2: error message.
-#: includes/redirects.php:694
+#: includes/redirects.php:695
 #, php-format
 msgid "Line %1$d: %2$s"
 msgstr ""
@@ -2006,10 +2402,6 @@ msgstr ""
 msgid "None (no organisation schema)"
 msgstr ""
 
-#: includes/settings.php:442
-msgid "Name"
-msgstr ""
-
 #: includes/settings.php:443
 msgid "Other name"
 msgstr ""
@@ -2099,10 +2491,6 @@ msgid "Add the images of each item"
 msgstr ""
 
 #: includes/settings.php:491
-msgid "Address:"
-msgstr ""
-
-#: includes/settings.php:491
 msgid "robots.txt lists it."
 msgstr ""
 
@@ -2127,18 +2515,6 @@ msgstr ""
 #. translators: %s: the reason.
 #: includes/settings.php:499
 msgid "This site sends."
-msgstr ""
-
-#: includes/settings.php:503
-msgid "Last events"
-msgstr ""
-
-#: includes/settings.php:505
-msgid "None yet."
-msgstr ""
-
-#: includes/settings.php:507
-msgid "Time"
 msgstr ""
 
 #: includes/settings.php:507
@@ -2290,12 +2666,6 @@ msgstr ""
 #: includes/settings.php:628
 #: includes/settings.php:650
 msgid "Save all rows"
-msgstr ""
-
-#. translators: %s: title of an item.
-#: includes/settings.php:629
-#: includes/settings.php:644
-msgid "Save"
 msgstr ""
 
 #. translators: %s: title of an item.
@@ -2887,11 +3257,6 @@ msgstr ""
 
 #: assets/js/editor.js:351
 msgid "Desktop result"
-msgstr ""
-
-#: assets/js/editor.js:354
-#: assets/js/editor.js:567
-msgid "Search result preview"
 msgstr ""
 
 #: assets/js/editor.js:360

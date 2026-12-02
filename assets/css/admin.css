@@ -197,3 +197,15 @@
 .oryxseo-details > summary { cursor: pointer; font-weight: 600; padding: 8px 0; min-height: 24px; }
 .oryxseo-details fieldset { margin: 8px 0; }
 .oryxseo-details legend { font-weight: 600; }
+
+/* API keys */
+.oryxseo-api [hidden] { display: none !important; }
+.oryxseo-api .oryxseo-scroll:focus { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1; outline: 2px solid transparent; }
+.oryxseo-newkey { padding: 4px 12px 8px; max-width: 60rem; }
+.oryxseo-newkey h2 { margin: 8px 0; }
+.oryxseo-newkey input.code { flex: 1 1 28rem; min-height: 44px; font-size: 14px; }
+.oryxseo-keys td { vertical-align: top; }
+.oryxseo-keys .oryxseo-key-actions { min-width: 15rem; }
+.oryxseo-keys .oryxseo-key-actions .button, .oryxseo-keys .oryxseo-key-actions .button-link { margin: 0 4px 6px 0; }
+.oryxseo-keys .button-link-delete { display: inline-flex; align-items: center; min-height: 36px; padding: 0 4px; vertical-align: top; }
+.oryxseo-keys td code { white-space: nowrap; }

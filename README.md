@@ -1,6 +1,6 @@
 # OryxSEO
 
-OryxSEO is an SEO plugin for WordPress. It has an SEO panel in the editor, an SEO and readability analysis, the head tags, a schema graph, XML sitemaps, a redirect manager, IndexNow and an internal link index. It uses no AI: the analysis runs in the browser with fixed, published rules.
+OryxSEO is an SEO plugin for WordPress. It has an SEO panel in the editor, an SEO and readability analysis, the head tags, a schema graph, XML sitemaps, a redirect manager, IndexNow, an internal link index and a read-only data API. It uses no AI: the analysis runs in the browser with fixed, published rules.
 
 ![The SEO panel in the block editor](.wordpress-org/screenshot-1.png)
 
@@ -17,6 +17,7 @@ OryxSEO is an SEO plugin for WordPress. It has an SEO panel in the editor, an SE
 - **Breadcrumbs**: block, shortcode and PHP function.
 - **Import** from Yoast SEO and from the oryx-core module.
 - **WP-CLI**: `wp oryxseo status | import-yoast | migrate-legacy | reindex | analyse | cleanup`.
+- **Data API** (off by default): a read-only REST API with API keys, scopes, rate limits and an OpenAPI 3.1 file, for a dashboard or a reporting tool.
 
 | Dashboard | Redirects | Settings |
 |---|---|---|
@@ -44,6 +45,25 @@ OryxSEO needs no Composer and no build step. The JavaScript is plain browser cod
 4. Open an item in the editor. Select the "SEO" icon (a line chart) at the top right. Type a focus keyphrase.
 5. Go to **SEO → Dashboard**. Select **Analyse all content** and **Rebuild the link index**.
 
+## Data API
+
+A dashboard or a reporting tool can read the SEO data of the site: the dashboard figures, the SEO fields of each item and term, orphaned content, the sitemaps, the redirects, the 404 log and the settings that are not secret. The API can only read. It is off by default.
+
+1. Go to **SEO → API keys**. Turn on the data API.
+2. Make a key with the scopes that the service needs. Copy the key: OryxSEO shows it one time.
+3. Send the key in a header:
+
+```sh
+curl -s https://example.com/wp-json/oryxseo/data/v1/seo/summary \
+  -H "Authorization: Bearer $ORYXSEO_KEY"
+curl -s "https://example.com/wp-json/oryxseo/data/v1/seo/items?band=bad&per_page=100" \
+  -H "Authorization: Bearer $ORYXSEO_KEY"
+```
+
+[docs/api.md](docs/api.md) has the routes, the objects, the limits, the errors and client examples. [docs/openapi.json](docs/openapi.json) is the OpenAPI 3.1 file.
+
+![The API keys screen](docs/img/api-keys.png)
+
 ## How scoring works
 
 Each check gives points: 8 or 9 is good (green), 5 to 7 is OK (orange), 4 or less needs improvement (red). The SEO score is the sum of the points as a percentage of 9 points for each check. The readability score comes from penalty points: each red result gives 3, each orange result 2. The checks follow the same published rules as the analysis of Yoast SEO (free version, English). [docs/scoring.md](docs/scoring.md) lists each check with its limits.
@@ -66,6 +86,9 @@ OryxSEO is not affiliated with or endorsed by Yoast or Newfold Digital.
 | `oryxseo_variables` | filter | Add or change title variables |
 | `oryxseo_head_enabled` | filter | Turn the head output off |
 | `oryxseo_redirect_saved`, `oryxseo_settings_saved` | action | Activity logs and alerts |
+| `oryxseo_api_key_created`, `oryxseo_api_key_changed`, `oryxseo_api_key_revoked`, `oryxseo_api_key_deleted` | action | Log the changes of the API keys |
+| `oryxseo_api_key_new_address`, `oryxseo_api_auth_failed_burst` | action | Alerts: a key used from a new address, many failed logins |
+| `oryxseo_api_client_ip`, `oryxseo_api_rate_limits` | filter | The client address behind a proxy; the rate limits of a key |
 
 [docs/developer.md](docs/developer.md) lists each hook with its arguments and an example, and the REST routes, the CLI commands and the data model.
 
@@ -79,13 +102,14 @@ OryxSEO is not affiliated with or endorsed by Yoast or Newfold Digital.
 ## Tests
 
 - Unit tests of the analysis: `node --test tests/unit/`
-- All checks (lint, unit, WP-CLI integration tests, HTTP checks, activation and uninstall): `tests/integration/run.sh` while the test site runs.
+- All checks (lint, unit, WP-CLI integration tests, HTTP checks of the site and of the data API, activation and uninstall): `tests/integration/run.sh` while the test site runs.
 - Plugin Check on the release zip: `bin/plugin-check.sh`
 
 ## Documentation
 
 - [User guide](docs/user-guide.md)
 - [Scoring](docs/scoring.md)
+- [Data API](docs/api.md) and its [OpenAPI file](docs/openapi.json)
 - [Developer reference](docs/developer.md)
 - [Migration](docs/migration.md)
 - [Release procedure](docs/release.md)

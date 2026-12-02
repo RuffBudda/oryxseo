@@ -9,16 +9,18 @@
 2. When the scoring rules changed, increase `SCORE_VERSION` in `assets/js/analysis.js` and `ORYXSEO_SCORE_VERSION` in `includes/data.php` (see [scoring.md](scoring.md)).
 3. When the stored data changes, increase `ORYXSEO_DB_VERSION` in `includes/install.php` and add a step to `oryxseo_upgrade()`.
 4. Update `Tested up to:` in `readme.txt` to the newest WordPress version that you tested.
-5. Make the translation template again:
+5. Make the translation template again. The `cli` container cannot write into the plugin folder, so it writes to `/tmp` and prints the file:
 
    ```sh
-   cd .dev && docker compose run --rm cli sh -c 'cd wp-content/plugins/oryxseo && wp i18n make-pot . languages/oryxseo.pot --slug=oryxseo --domain=oryxseo --exclude=.dev,tests,dist,docs,bin,node_modules'
+   cd .dev && docker compose run --rm -T cli sh -c 'cd wp-content/plugins/oryxseo && wp i18n make-pot . /tmp/oryxseo.pot --slug=oryxseo --domain=oryxseo --exclude=.dev,tests,dist,docs,bin,node_modules >/dev/null && cat /tmp/oryxseo.pot' > ../languages/oryxseo.pot
    ```
+
+6. Make the OpenAPI file of the data API again: `bin/openapi.sh`. It writes `docs/openapi.json` (the version of the plugin is in the file). When a route or a schema changed, update `docs/api.md` too.
 
 ## 2 Test
 
 1. Start the test site (see [CONTRIBUTING.md](../CONTRIBUTING.md)).
-2. Run `tests/integration/run.sh`. All checks must pass.
+2. Run `tests/integration/run.sh`. All checks must pass. It also checks that `docs/openapi.json` is byte-identical to the answer of `/openapi.json`.
 3. Run `bin/plugin-check.sh`. It must show no errors and no warnings.
 4. Run `bin/build-zip.sh`. Install `dist/oryxseo-<version>.zip` on a clean site and activate it.
 5. Stop the test site: `cd .dev && docker compose down -v`.
@@ -73,6 +75,6 @@ The folder `.wordpress-org/` holds the files of the SVN folder `assets/`:
 |---|---|
 | `icon-128x128.png`, `icon-256x256.png` | The icon in the directory |
 | `banner-772x250.png`, `banner-1544x500.png` | The banner of the plugin page |
-| `screenshot-1.png` … `screenshot-5.png` | The screenshots. The numbers agree with `== Screenshots ==` in `readme.txt` |
+| `screenshot-1.png` … `screenshot-6.png` | The screenshots. The numbers agree with `== Screenshots ==` in `readme.txt`. `screenshot-6.png` is the same image as `docs/img/api-keys.png` |
 
 To make new screenshots, use the test site at 1440 × 900 pixels with the content of a neutral demo site. Do not show personal data.

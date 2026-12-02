@@ -1,0 +1,3691 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OryxSEO data API",
+    "version": "1.1.0",
+    "summary": "Read-only access to the SEO data of a WordPress site that runs OryxSEO.",
+    "description": "Each route is GET and needs an API key (SEO → API keys in wp-admin). Send the key in the header \"Authorization: Bearer <key>\" or \"X-Api-Key: <key>\", never in the URL. Only HTTPS.\n\nLimits for each key: 120 requests in a minute and 5,000 in a day (defaults; the site can change them). 20 failed authentications from one address in 10 minutes block the address for 10 minutes.\n\nLists: page and per_page (default 50, maximum 200), the envelope {data, meta} and a Link header with rel=\"next\". Times: ISO 8601 UTC with Z. Missing values: null.\n\nDocumentation: https://github.com/RuffBudda/oryxseo/blob/main/docs/api.md",
+    "license": {
+      "name": "GPL-3.0-or-later",
+      "identifier": "GPL-3.0-or-later"
+    }
+  },
+  "servers": [
+    {
+      "url": "{site}/wp-json/oryxseo/data/v1",
+      "description": "The address of the WordPress site, without a slash at the end.",
+      "variables": {
+        "site": {
+          "default": "https://example.com"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "bearerKey": []
+    },
+    {
+      "headerKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "General",
+      "description": "The API itself."
+    },
+    {
+      "name": "SEO",
+      "description": "Scope seo:read."
+    },
+    {
+      "name": "Redirects",
+      "description": "Scope redirects:read."
+    },
+    {
+      "name": "Settings",
+      "description": "Scope settings:read."
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "getRoot",
+        "tags": [
+          "General"
+        ],
+        "summary": "About the API and the calling key",
+        "description": "The name and version of the API, the scopes of the calling key, the routes that the key can use, the time zone of the site and the links to the documentation. Scope: any valid key.",
+        "x-scope": null,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/Cache-Control"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Root"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenapi",
+        "tags": [
+          "General"
+        ],
+        "summary": "The OpenAPI 3.1 document of this API",
+        "description": "This document. Each valid key can read it. Scope: any valid key.",
+        "x-scope": null,
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/Cache-Control"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenApi"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/seo/summary": {
+      "get": {
+        "operationId": "getSeoSummary",
+        "tags": [
+          "SEO"
+        ],
+        "summary": "The figures of the SEO dashboard",
+        "description": "The score bands, the items without keyphrase, title or description, noindex, orphaned and cornerstone content. Only published items of the content types with SEO fields. Scope: seo:read.",
+        "x-scope": "seo:read",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/Cache-Control"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Summary"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/seo/items": {
+      "get": {
+        "operationId": "getSeoItems",
+        "tags": [
+          "SEO"
+        ],
+        "summary": "The SEO data of the items",
+        "description": "Items of the content types with SEO fields. Default: published items only. Sorted by id. modified_after compares the change time of the item and the change time of its SEO fields. Scope: seo:read.",
+        "x-scope": "seo:read",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "The page number.",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "The number of objects on one page.",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "modified_after",
+            "in": "query",
+            "required": false,
+            "description": "Only objects that changed at this time (UTC, ISO 8601 with Z) or later.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "Only this content type (a post type name, for example \"page\").",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "band",
+            "in": "query",
+            "required": false,
+            "description": "Only items with this SEO band.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "good",
+                "ok",
+                "bad",
+                "no_keyphrase",
+                "not_analysed",
+                "outdated"
+              ]
+            }
+          },
+          {
+            "name": "readability_band",
+            "in": "query",
+            "required": false,
+            "description": "Only items with this readability band.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "good",
+                "ok",
+                "bad",
+                "not_analysed",
+                "outdated"
+              ]
+            }
+          },
+          {
+            "name": "noindex",
+            "in": "query",
+            "required": false,
+            "description": "true: only items that are not in search results. false: only items that are.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "cornerstone",
+            "in": "query",
+            "required": false,
+            "description": "true: only cornerstone content. false: only other content.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "description": "Only items with this text in the title.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "The post statuses, as a comma list. Default: publish. Password-protected items are never in the answer.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "publish",
+                  "future",
+                  "draft",
+                  "pending",
+                  "private"
+                ]
+              },
+              "default": [
+                "publish"
+              ]
+            },
+            "style": "form",
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of the list. The Link header has rel=\"next\" when there is a next page.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/Cache-Control"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "Link": {
+                "$ref": "#/components/headers/Link"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Item"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/seo/items/{id}": {
+      "get": {
+        "operationId": "getSeoItemsById",
+        "tags": [
+          "SEO"
+        ],
+        "summary": "The SEO data of one item, with its analysis and its links",
+        "description": "One item. 404 when the item does not exist, has no SEO fields, has a password or does not have one of the requested statuses. Scope: seo:read.",
+        "x-scope": "seo:read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The id of the item.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "The post statuses, as a comma list. Default: publish. Password-protected items are never in the answer.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "publish",
+                  "future",
+                  "draft",
+                  "pending",
+                  "private"
+                ]
+              },
+              "default": [
+                "publish"
+              ]
+            },
+            "style": "form",
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/Cache-Control"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/seo/terms": {
+      "get": {
+        "operationId": "getSeoTerms",
+        "tags": [
+          "SEO"
+        ],
+        "summary": "The SEO data of the terms",
+        "description": "Terms of the taxonomies with SEO fields (also empty terms). Sorted by id. modified_after compares the change time of the SEO fields of the term (terms have no other change time). Scope: seo:read.",
+        "x-scope": "seo:read",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "The page number.",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "The number of objects on one page.",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "modified_after",
+            "in": "query",
+            "required": false,
+            "description": "Only objects that changed at this time (UTC, ISO 8601 with Z) or later.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+            }
+          },
+          {
+            "name": "taxonomy",
+            "in": "query",
+            "required": false,
+            "description": "Only this taxonomy (for example \"category\").",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "noindex",
+            "in": "query",
+            "required": false,
+            "description": "true: only items that are not in search results. false: only items that are.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "description": "Only terms with this text in the name.",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of the list. The Link header has rel=\"next\" when there is a next page.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/Cache-Control"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "Link": {
+                "$ref": "#/components/headers/Link"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Term"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/seo/links/orphans": {
+      "get": {
+        "operationId": "getSeoLinksOrphans",
+        "tags": [
+          "SEO"
+        ],
+        "summary": "Orphaned content from the link index",
+        "description": "kind=orphaned: published items that nothing links to (no item, listing, archive page or menu). kind=listing_only: items that only listings, archive pages or menus link to. The front page and items that are not in search results are not in these lists. Empty until the link index was built one time. Scope: seo:read.",
+        "x-scope": "seo:read",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "The page number.",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "The number of objects on one page.",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "description": "The list.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "orphaned",
+                "listing_only"
+              ],
+              "default": "orphaned"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of the list. The Link header has rel=\"next\" when there is a next page.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/Cache-Control"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "Link": {
+                "$ref": "#/components/headers/Link"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/LinkedItem"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/seo/sitemaps": {
+      "get": {
+        "operationId": "getSeoSitemaps",
+        "tags": [
+          "SEO"
+        ],
+        "summary": "The XML sitemaps and their item counts",
+        "description": "The sitemap index and each sitemap file with the number of URLs in it. Scope: seo:read.",
+        "x-scope": "seo:read",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/Cache-Control"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sitemaps"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/redirects": {
+      "get": {
+        "operationId": "getRedirects",
+        "tags": [
+          "Redirects"
+        ],
+        "summary": "The redirects",
+        "description": "All redirects, also the ones that are off and the suggestions. Sorted by id. Scope: redirects:read.",
+        "x-scope": "redirects:read",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "The page number.",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "The number of objects on one page.",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "modified_after",
+            "in": "query",
+            "required": false,
+            "description": "Only objects that changed at this time (UTC, ISO 8601 with Z) or later.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Only redirects with this status.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "active",
+                "off",
+                "suggested"
+              ]
+            }
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "description": "Only redirects with this HTTP status code.",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                301,
+                302,
+                307,
+                410,
+                451
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of the list. The Link header has rel=\"next\" when there is a next page.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/Cache-Control"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "Link": {
+                "$ref": "#/components/headers/Link"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Redirect"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/not-found": {
+      "get": {
+        "operationId": "getNotFound",
+        "tags": [
+          "Redirects"
+        ],
+        "summary": "The 404 log",
+        "description": "The paths that gave \"page not found\", with the hits. The log keeps only the path: no query string, no IP address, no browser data. A path can contain text that a visitor typed. Only paths with a last hit in the date range. Sorted by the last hit, newest first. Scope: redirects:read.",
+        "x-scope": "redirects:read",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "The page number.",
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "The number of objects on one page.",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "description": "The first day (YYYY-MM-DD, time zone of the site). Default: 29 days before \"to\".",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "description": "The last day (YYYY-MM-DD, time zone of the site). Default: today. The range is 400 days or less.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of the list. The Link header has rel=\"next\" when there is a next page.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/Cache-Control"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "Link": {
+                "$ref": "#/components/headers/Link"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NotFound"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    },
+    "/settings": {
+      "get": {
+        "operationId": "getSettings",
+        "tags": [
+          "Settings"
+        ],
+        "summary": "The settings that are not secret",
+        "description": "Content types, title templates, social and organisation data, sitemap, redirects and breadcrumbs settings. Never the IndexNow key and never the verification codes (only whether they are set). Scope: settings:read.",
+        "x-scope": "settings:read",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The answer.",
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/Cache-Control"
+              },
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Settings"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Authorization: Bearer oryxseo_<key id>_<secret>"
+      },
+      "headerKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Api-Key",
+        "description": "For hosts that remove the Authorization header."
+      }
+    },
+    "headers": {
+      "Cache-Control": {
+        "description": "Always no-store.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "X-RateLimit-Limit": {
+        "description": "The requests that the key can send in one minute. Before the key is checked (400 key_in_query, 401, 403 https_required, 429 too_many_failures): the failed authentications that an address can have in 10 minutes.",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "X-RateLimit-Remaining": {
+        "description": "The requests that are left: the smaller of the minute and the day. Before the key is checked: the failed authentications that the address has left.",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "Link": {
+        "description": "The next and the previous page (rel=\"next\", rel=\"prev\").",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Retry-After": {
+        "description": "Seconds to wait.",
+        "schema": {
+          "type": "integer"
+        }
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "A parameter is not valid, the date range is not valid, or the request has a key in the query string.",
+        "headers": {
+          "Cache-Control": {
+            "$ref": "#/components/headers/Cache-Control"
+          },
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "The key is missing, unknown, wrong, revoked or expired, or the address is not allowed. The body is the same in each case.",
+        "headers": {
+          "Cache-Control": {
+            "$ref": "#/components/headers/Cache-Control"
+          },
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "The key does not have the scope of the route (scope_required), or the request did not use HTTPS (https_required).",
+        "headers": {
+          "Cache-Control": {
+            "$ref": "#/components/headers/Cache-Control"
+          },
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "The route or the object does not exist.",
+        "headers": {
+          "Cache-Control": {
+            "$ref": "#/components/headers/Cache-Control"
+          },
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "Too many requests for this key (rate_limited), or too many failed authentications from this address (too_many_failures). Wait for the seconds in Retry-After.",
+        "headers": {
+          "Cache-Control": {
+            "$ref": "#/components/headers/Cache-Control"
+          },
+          "X-RateLimit-Limit": {
+            "$ref": "#/components/headers/X-RateLimit-Limit"
+          },
+          "X-RateLimit-Remaining": {
+            "$ref": "#/components/headers/X-RateLimit-Remaining"
+          },
+          "Retry-After": {
+            "$ref": "#/components/headers/Retry-After"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Root": {
+        "type": "object",
+        "description": "About the API and the calling key.",
+        "required": [
+          "name",
+          "api_version",
+          "plugin_version",
+          "base_url",
+          "site_url",
+          "timezone",
+          "key_id",
+          "scopes",
+          "limits",
+          "routes",
+          "documentation_url",
+          "openapi_url"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "OryxSEO data API."
+          },
+          "api_version": {
+            "type": "string",
+            "description": "The version of the API (\"1\" for /v1/)."
+          },
+          "plugin_version": {
+            "type": "string",
+            "description": "The version of OryxSEO."
+          },
+          "base_url": {
+            "type": "string",
+            "description": "The address of the API on this site."
+          },
+          "site_url": {
+            "type": "string",
+            "description": "The home address of the site."
+          },
+          "timezone": {
+            "type": "string",
+            "description": "The time zone of the site (for from and to), for example Europe/London or +04:00."
+          },
+          "key_id": {
+            "type": "string",
+            "description": "The id of the calling key (8 hex characters)."
+          },
+          "scopes": {
+            "type": "array",
+            "description": "The scopes of the calling key.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limits": {
+            "type": "object",
+            "description": "The rate limits of the calling key.",
+            "required": [
+              "per_minute",
+              "per_day"
+            ],
+            "properties": {
+              "per_minute": {
+                "type": "integer",
+                "description": "Requests in one minute."
+              },
+              "per_day": {
+                "type": "integer",
+                "description": "Requests in one day (UTC)."
+              }
+            }
+          },
+          "routes": {
+            "type": "array",
+            "description": "The routes that the calling key can use.",
+            "items": {
+              "type": "object",
+              "description": "A route.",
+              "required": [
+                "path",
+                "method",
+                "scope",
+                "summary"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "The path after the base address."
+                },
+                "method": {
+                  "type": "string",
+                  "description": "Always GET."
+                },
+                "scope": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The scope that the route needs. null: any valid key."
+                },
+                "summary": {
+                  "type": "string",
+                  "description": "What the route gives."
+                }
+              }
+            }
+          },
+          "documentation_url": {
+            "type": "string",
+            "description": "The documentation."
+          },
+          "openapi_url": {
+            "type": "string",
+            "description": "The OpenAPI document."
+          }
+        },
+        "examples": [
+          {
+            "name": "OryxSEO data API",
+            "api_version": "1",
+            "plugin_version": "1.1.0",
+            "base_url": "https://example.com/wp-json/oryxseo/data/v1/",
+            "site_url": "https://example.com/",
+            "timezone": "Europe/London",
+            "key_id": "00000000",
+            "scopes": [
+              "seo:read"
+            ],
+            "limits": {
+              "per_minute": 120,
+              "per_day": 5000
+            },
+            "routes": [
+              {
+                "path": "/",
+                "method": "GET",
+                "scope": null,
+                "summary": "About the API and the calling key"
+              }
+            ],
+            "documentation_url": "https://github.com/RuffBudda/oryxseo/blob/main/docs/api.md",
+            "openapi_url": "https://example.com/wp-json/oryxseo/data/v1/openapi.json"
+          }
+        ]
+      },
+      "OpenApi": {
+        "type": "object",
+        "description": "An OpenAPI 3.1 document (this document)."
+      },
+      "Summary": {
+        "type": "object",
+        "description": "The figures of the SEO dashboard. Published items of the content types with SEO fields.",
+        "required": [
+          "generated_at",
+          "items",
+          "items_by_type",
+          "seo_bands",
+          "readability_bands",
+          "without_focus_keyphrase",
+          "without_seo_title",
+          "without_meta_description",
+          "meta_description_length_off",
+          "without_own_social_image",
+          "noindex",
+          "noindex_to_check",
+          "orphaned",
+          "linked_only_from_listings",
+          "cornerstone",
+          "cornerstone_not_updated",
+          "duplicate_seo_titles",
+          "duplicate_meta_descriptions",
+          "duplicate_focus_keyphrases",
+          "link_index",
+          "sitemap_enabled",
+          "indexnow_enabled",
+          "score_rules_version"
+        ],
+        "properties": {
+          "generated_at": {
+            "type": "string",
+            "description": "The time of the answer.",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "integer",
+            "description": "Published items."
+          },
+          "items_by_type": {
+            "type": "object",
+            "description": "Published items for each content type.",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "seo_bands": {
+            "type": "object",
+            "description": "Items in each SEO band.",
+            "required": [
+              "good",
+              "ok",
+              "bad",
+              "no_keyphrase",
+              "not_analysed",
+              "outdated"
+            ],
+            "properties": {
+              "good": {
+                "type": "integer",
+                "description": "Items in the band good."
+              },
+              "ok": {
+                "type": "integer",
+                "description": "Items in the band ok."
+              },
+              "bad": {
+                "type": "integer",
+                "description": "Items in the band bad."
+              },
+              "no_keyphrase": {
+                "type": "integer",
+                "description": "Items in the band no_keyphrase."
+              },
+              "not_analysed": {
+                "type": "integer",
+                "description": "Items in the band not_analysed."
+              },
+              "outdated": {
+                "type": "integer",
+                "description": "Items in the band outdated."
+              }
+            }
+          },
+          "readability_bands": {
+            "type": "object",
+            "description": "Items in each readability band.",
+            "required": [
+              "good",
+              "ok",
+              "bad",
+              "not_analysed",
+              "outdated"
+            ],
+            "properties": {
+              "good": {
+                "type": "integer",
+                "description": "Items in the band good."
+              },
+              "ok": {
+                "type": "integer",
+                "description": "Items in the band ok."
+              },
+              "bad": {
+                "type": "integer",
+                "description": "Items in the band bad."
+              },
+              "not_analysed": {
+                "type": "integer",
+                "description": "Items in the band not_analysed."
+              },
+              "outdated": {
+                "type": "integer",
+                "description": "Items in the band outdated."
+              }
+            }
+          },
+          "without_focus_keyphrase": {
+            "type": "integer",
+            "description": "Items in search results without a focus keyphrase."
+          },
+          "without_seo_title": {
+            "type": "integer",
+            "description": "Items in search results without an own SEO title (the template is used)."
+          },
+          "without_meta_description": {
+            "type": "integer",
+            "description": "Items in search results without a meta description."
+          },
+          "meta_description_length_off": {
+            "type": "integer",
+            "description": "Items in search results with a meta description shorter than 120 or longer than 156 characters."
+          },
+          "without_own_social_image": {
+            "type": "integer",
+            "description": "Items in search results that use the default social image or no image."
+          },
+          "noindex": {
+            "type": "integer",
+            "description": "Items that are not in search results."
+          },
+          "noindex_to_check": {
+            "type": "integer",
+            "description": "Items with noindex that nobody confirmed and that have no known reason."
+          },
+          "orphaned": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Orphaned items. null until the link index was built."
+          },
+          "linked_only_from_listings": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Items that only listings, archive pages or menus link to. null until the link index was built."
+          },
+          "cornerstone": {
+            "type": "integer",
+            "description": "Cornerstone items."
+          },
+          "cornerstone_not_updated": {
+            "type": "integer",
+            "description": "Cornerstone items not changed in 6 months."
+          },
+          "duplicate_seo_titles": {
+            "type": "object",
+            "description": "Groups of items that share the same value (items that are not in search results do not count).",
+            "required": [
+              "groups",
+              "items"
+            ],
+            "properties": {
+              "groups": {
+                "type": "integer",
+                "description": "The number of groups."
+              },
+              "items": {
+                "type": "integer",
+                "description": "The number of items in the groups."
+              }
+            }
+          },
+          "duplicate_meta_descriptions": {
+            "type": "object",
+            "description": "Groups of items that share the same value (items that are not in search results do not count).",
+            "required": [
+              "groups",
+              "items"
+            ],
+            "properties": {
+              "groups": {
+                "type": "integer",
+                "description": "The number of groups."
+              },
+              "items": {
+                "type": "integer",
+                "description": "The number of items in the groups."
+              }
+            }
+          },
+          "duplicate_focus_keyphrases": {
+            "type": "object",
+            "description": "Groups of items that share the same value (items that are not in search results do not count).",
+            "required": [
+              "groups",
+              "items"
+            ],
+            "properties": {
+              "groups": {
+                "type": "integer",
+                "description": "The number of groups."
+              },
+              "items": {
+                "type": "integer",
+                "description": "The number of items in the groups."
+              }
+            }
+          },
+          "link_index": {
+            "type": "object",
+            "description": "The state of the link index.",
+            "required": [
+              "built_at",
+              "stale_since",
+              "errors"
+            ],
+            "properties": {
+              "built_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The last full rebuild. null: never.",
+                "format": "date-time"
+              },
+              "stale_since": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Content, terms or menus changed after the rebuild at this time. null: up to date.",
+                "format": "date-time"
+              },
+              "errors": {
+                "type": "integer",
+                "description": "Pages that the last rebuild could not read."
+              }
+            }
+          },
+          "sitemap_enabled": {
+            "type": "boolean",
+            "description": "true: the XML sitemap of OryxSEO is on."
+          },
+          "indexnow_enabled": {
+            "type": "boolean",
+            "description": "true: IndexNow is on."
+          },
+          "score_rules_version": {
+            "type": "integer",
+            "description": "The version of the scoring rules."
+          }
+        },
+        "examples": [
+          {
+            "generated_at": "2026-12-02T03:00:00Z",
+            "items": 64,
+            "items_by_type": {
+              "page": 14,
+              "post": 50
+            },
+            "seo_bands": {
+              "good": 31,
+              "ok": 12,
+              "bad": 4,
+              "no_keyphrase": 9,
+              "not_analysed": 6,
+              "outdated": 2
+            },
+            "readability_bands": {
+              "good": 40,
+              "ok": 13,
+              "bad": 3,
+              "not_analysed": 6,
+              "outdated": 2
+            },
+            "without_focus_keyphrase": 8,
+            "without_seo_title": 37,
+            "without_meta_description": 5,
+            "meta_description_length_off": 11,
+            "without_own_social_image": 7,
+            "noindex": 3,
+            "noindex_to_check": 1,
+            "orphaned": 2,
+            "linked_only_from_listings": 15,
+            "cornerstone": 6,
+            "cornerstone_not_updated": 1,
+            "duplicate_seo_titles": {
+              "groups": 1,
+              "items": 2
+            },
+            "duplicate_meta_descriptions": {
+              "groups": 0,
+              "items": 0
+            },
+            "duplicate_focus_keyphrases": {
+              "groups": 2,
+              "items": 4
+            },
+            "link_index": {
+              "built_at": "2026-12-01T22:10:00Z",
+              "stale_since": null,
+              "errors": 0
+            },
+            "sitemap_enabled": true,
+            "indexnow_enabled": false,
+            "score_rules_version": 2
+          }
+        ]
+      },
+      "Item": {
+        "type": "object",
+        "description": "The SEO data of one item. Never the content of the item.",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "url",
+          "status",
+          "published",
+          "modified",
+          "seo_modified",
+          "focus_keyphrase",
+          "synonyms",
+          "related_keyphrases",
+          "seo_title",
+          "seo_title_rendered",
+          "meta_description",
+          "meta_description_rendered",
+          "seo_score",
+          "seo_band",
+          "readability_score",
+          "readability_band",
+          "noindex",
+          "noindex_setting",
+          "nofollow",
+          "robots_advanced",
+          "canonical",
+          "cornerstone",
+          "breadcrumbs_title",
+          "social_title",
+          "social_description",
+          "social_image",
+          "social_image_rendered",
+          "x_title",
+          "x_description",
+          "x_image",
+          "in_sitemap",
+          "links"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The post ID."
+          },
+          "type": {
+            "type": "string",
+            "description": "The content type (post type name)."
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the item (plain text)."
+          },
+          "url": {
+            "type": "string",
+            "description": "The permalink."
+          },
+          "status": {
+            "type": "string",
+            "description": "The post status.",
+            "enum": [
+              "publish",
+              "future",
+              "draft",
+              "pending",
+              "private"
+            ]
+          },
+          "published": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The publication time. null for drafts and pending items.",
+            "format": "date-time"
+          },
+          "modified": {
+            "type": "string",
+            "description": "The last change of the item.",
+            "format": "date-time"
+          },
+          "seo_modified": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The last change of an SEO field or score. null when no change was recorded (before version 1.1.0).",
+            "format": "date-time"
+          },
+          "focus_keyphrase": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The focus keyphrase."
+          },
+          "synonyms": {
+            "type": "array",
+            "description": "The synonyms of the focus keyphrase.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "related_keyphrases": {
+            "type": "array",
+            "description": "Up to 4 related keyphrases.",
+            "items": {
+              "type": "object",
+              "description": "A related keyphrase.",
+              "required": [
+                "keyphrase",
+                "synonyms"
+              ],
+              "properties": {
+                "keyphrase": {
+                  "type": "string",
+                  "description": "The keyphrase."
+                },
+                "synonyms": {
+                  "type": "array",
+                  "description": "Its synonyms.",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "seo_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The SEO title that the item stores (can contain variables such as %%title%%). null: the template of the content type is used."
+          },
+          "seo_title_rendered": {
+            "type": "string",
+            "description": "The SEO title as the page head prints it."
+          },
+          "meta_description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The meta description that the item stores. null: the template is used."
+          },
+          "meta_description_rendered": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The meta description as the page head prints it. null: no description."
+          },
+          "seo_score": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The SEO score, 0 to 100. null: not analysed or no focus keyphrase.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "seo_band": {
+            "type": "string",
+            "description": "good (71-100), ok (41-70), bad (0-40), no_keyphrase, not_analysed, or outdated (the score comes from older rules).",
+            "enum": [
+              "good",
+              "ok",
+              "bad",
+              "no_keyphrase",
+              "not_analysed",
+              "outdated"
+            ]
+          },
+          "readability_score": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The readability score, 0 to 100. null: not analysed.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "readability_band": {
+            "type": "string",
+            "description": "good, ok, bad, not_analysed or outdated.",
+            "enum": [
+              "good",
+              "ok",
+              "bad",
+              "not_analysed",
+              "outdated"
+            ]
+          },
+          "noindex": {
+            "type": "boolean",
+            "description": "true: the item is not in search results (its own setting, else the setting of the content type)."
+          },
+          "noindex_setting": {
+            "type": "string",
+            "description": "The setting of the item: default (the content type decides), noindex or index.",
+            "enum": [
+              "default",
+              "noindex",
+              "index"
+            ]
+          },
+          "nofollow": {
+            "type": "boolean",
+            "description": "true: the robots meta tag has nofollow."
+          },
+          "robots_advanced": {
+            "type": "array",
+            "description": "More robots values: noarchive, nosnippet, noimageindex.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "canonical": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The canonical URL that the item stores. null: its own URL."
+          },
+          "cornerstone": {
+            "type": "boolean",
+            "description": "true: cornerstone content."
+          },
+          "breadcrumbs_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The breadcrumbs title."
+          },
+          "social_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The Facebook (Open Graph) title."
+          },
+          "social_description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The Facebook (Open Graph) description."
+          },
+          "social_image": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The Facebook (Open Graph) image that the item stores."
+          },
+          "social_image_rendered": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The image that the page head prints: the stored image, else the featured image, the first image or the default image."
+          },
+          "x_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The X title."
+          },
+          "x_description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The X description."
+          },
+          "x_image": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The X image."
+          },
+          "in_sitemap": {
+            "type": "boolean",
+            "description": "true: the item is in the XML sitemap."
+          },
+          "links": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ItemLinks"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The link counts. null when the link index does not know the item yet."
+          }
+        },
+        "examples": [
+          {
+            "id": 42,
+            "type": "post",
+            "title": "How to choose solar garden lights",
+            "url": "https://example.com/solar-garden-lights/",
+            "status": "publish",
+            "published": "2026-10-14T08:30:00Z",
+            "modified": "2026-11-20T16:05:12Z",
+            "seo_modified": "2026-11-20T16:05:13Z",
+            "focus_keyphrase": "solar garden lights",
+            "synonyms": [
+              "solar lamps",
+              "garden lamps"
+            ],
+            "related_keyphrases": [
+              {
+                "keyphrase": "outdoor lighting",
+                "synonyms": []
+              }
+            ],
+            "seo_title": "%%title%% %%sep%% %%sitename%%",
+            "seo_title_rendered": "How to choose solar garden lights - Example Garden Shop",
+            "meta_description": "Solar garden lights need no cable. Read how to compare brightness, battery life and price, and where to put them.",
+            "meta_description_rendered": "Solar garden lights need no cable. Read how to compare brightness, battery life and price, and where to put them.",
+            "seo_score": 78,
+            "seo_band": "good",
+            "readability_score": 64,
+            "readability_band": "ok",
+            "noindex": false,
+            "noindex_setting": "default",
+            "nofollow": false,
+            "robots_advanced": [],
+            "canonical": null,
+            "cornerstone": true,
+            "breadcrumbs_title": null,
+            "social_title": null,
+            "social_description": null,
+            "social_image": null,
+            "social_image_rendered": "https://example.com/wp-content/uploads/2026/10/garden-lights.jpg",
+            "x_title": null,
+            "x_description": null,
+            "x_image": null,
+            "in_sitemap": true,
+            "links": {
+              "inbound_total": 4,
+              "inbound_text": 2,
+              "inbound_listing": 0,
+              "inbound_archive": 1,
+              "inbound_menu": 1,
+              "outbound_internal": 3,
+              "outbound_external": 1
+            }
+          }
+        ]
+      },
+      "ItemDetail": {
+        "type": "object",
+        "description": "The SEO data of one item, with the stored analysis results and the links in and out.",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "url",
+          "status",
+          "published",
+          "modified",
+          "seo_modified",
+          "focus_keyphrase",
+          "synonyms",
+          "related_keyphrases",
+          "seo_title",
+          "seo_title_rendered",
+          "meta_description",
+          "meta_description_rendered",
+          "seo_score",
+          "seo_band",
+          "readability_score",
+          "readability_band",
+          "noindex",
+          "noindex_setting",
+          "nofollow",
+          "robots_advanced",
+          "canonical",
+          "cornerstone",
+          "breadcrumbs_title",
+          "social_title",
+          "social_description",
+          "social_image",
+          "social_image_rendered",
+          "x_title",
+          "x_description",
+          "x_image",
+          "in_sitemap",
+          "links",
+          "analysis",
+          "noindex_reason",
+          "noindex_confirmed",
+          "links_in",
+          "links_out"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The post ID."
+          },
+          "type": {
+            "type": "string",
+            "description": "The content type (post type name)."
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the item (plain text)."
+          },
+          "url": {
+            "type": "string",
+            "description": "The permalink."
+          },
+          "status": {
+            "type": "string",
+            "description": "The post status.",
+            "enum": [
+              "publish",
+              "future",
+              "draft",
+              "pending",
+              "private"
+            ]
+          },
+          "published": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The publication time. null for drafts and pending items.",
+            "format": "date-time"
+          },
+          "modified": {
+            "type": "string",
+            "description": "The last change of the item.",
+            "format": "date-time"
+          },
+          "seo_modified": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The last change of an SEO field or score. null when no change was recorded (before version 1.1.0).",
+            "format": "date-time"
+          },
+          "focus_keyphrase": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The focus keyphrase."
+          },
+          "synonyms": {
+            "type": "array",
+            "description": "The synonyms of the focus keyphrase.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "related_keyphrases": {
+            "type": "array",
+            "description": "Up to 4 related keyphrases.",
+            "items": {
+              "type": "object",
+              "description": "A related keyphrase.",
+              "required": [
+                "keyphrase",
+                "synonyms"
+              ],
+              "properties": {
+                "keyphrase": {
+                  "type": "string",
+                  "description": "The keyphrase."
+                },
+                "synonyms": {
+                  "type": "array",
+                  "description": "Its synonyms.",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "seo_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The SEO title that the item stores (can contain variables such as %%title%%). null: the template of the content type is used."
+          },
+          "seo_title_rendered": {
+            "type": "string",
+            "description": "The SEO title as the page head prints it."
+          },
+          "meta_description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The meta description that the item stores. null: the template is used."
+          },
+          "meta_description_rendered": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The meta description as the page head prints it. null: no description."
+          },
+          "seo_score": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The SEO score, 0 to 100. null: not analysed or no focus keyphrase.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "seo_band": {
+            "type": "string",
+            "description": "good (71-100), ok (41-70), bad (0-40), no_keyphrase, not_analysed, or outdated (the score comes from older rules).",
+            "enum": [
+              "good",
+              "ok",
+              "bad",
+              "no_keyphrase",
+              "not_analysed",
+              "outdated"
+            ]
+          },
+          "readability_score": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The readability score, 0 to 100. null: not analysed.",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "readability_band": {
+            "type": "string",
+            "description": "good, ok, bad, not_analysed or outdated.",
+            "enum": [
+              "good",
+              "ok",
+              "bad",
+              "not_analysed",
+              "outdated"
+            ]
+          },
+          "noindex": {
+            "type": "boolean",
+            "description": "true: the item is not in search results (its own setting, else the setting of the content type)."
+          },
+          "noindex_setting": {
+            "type": "string",
+            "description": "The setting of the item: default (the content type decides), noindex or index.",
+            "enum": [
+              "default",
+              "noindex",
+              "index"
+            ]
+          },
+          "nofollow": {
+            "type": "boolean",
+            "description": "true: the robots meta tag has nofollow."
+          },
+          "robots_advanced": {
+            "type": "array",
+            "description": "More robots values: noarchive, nosnippet, noimageindex.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "canonical": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The canonical URL that the item stores. null: its own URL."
+          },
+          "cornerstone": {
+            "type": "boolean",
+            "description": "true: cornerstone content."
+          },
+          "breadcrumbs_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The breadcrumbs title."
+          },
+          "social_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The Facebook (Open Graph) title."
+          },
+          "social_description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The Facebook (Open Graph) description."
+          },
+          "social_image": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The Facebook (Open Graph) image that the item stores."
+          },
+          "social_image_rendered": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The image that the page head prints: the stored image, else the featured image, the first image or the default image."
+          },
+          "x_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The X title."
+          },
+          "x_description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The X description."
+          },
+          "x_image": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The X image."
+          },
+          "in_sitemap": {
+            "type": "boolean",
+            "description": "true: the item is in the XML sitemap."
+          },
+          "links": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ItemLinks"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The link counts. null when the link index does not know the item yet."
+          },
+          "analysis": {
+            "type": "object",
+            "description": "The stored results of the analysis. The analysis runs in the editor; the plugin stores the two scores and the rules version.",
+            "required": [
+              "seo_score",
+              "readability_score",
+              "rules_version",
+              "current_rules_version",
+              "outdated"
+            ],
+            "properties": {
+              "seo_score": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "The stored SEO score, also when it is outdated."
+              },
+              "readability_score": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "The stored readability score, also when it is outdated."
+              },
+              "rules_version": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "The version of the rules that made the scores."
+              },
+              "current_rules_version": {
+                "type": "integer",
+                "description": "The version of the rules of this plugin version."
+              },
+              "outdated": {
+                "type": "boolean",
+                "description": "true: the scores come from older rules. Run \"Analyse all content\" again."
+              }
+            }
+          },
+          "noindex_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the item is not in search results on purpose (for example the setting of its content type). null when there is no known reason."
+          },
+          "noindex_confirmed": {
+            "type": "boolean",
+            "description": "true: a person confirmed on the dashboard that the noindex is correct."
+          },
+          "links_in": {
+            "type": "array",
+            "description": "The published items that link to this item.",
+            "items": {
+              "$ref": "#/components/schemas/LinkRef"
+            }
+          },
+          "links_out": {
+            "type": "array",
+            "description": "The published items that this item links to.",
+            "items": {
+              "$ref": "#/components/schemas/LinkRef"
+            }
+          }
+        },
+        "examples": [
+          {
+            "id": 42,
+            "type": "post",
+            "title": "How to choose solar garden lights",
+            "url": "https://example.com/solar-garden-lights/",
+            "status": "publish",
+            "published": "2026-10-14T08:30:00Z",
+            "modified": "2026-11-20T16:05:12Z",
+            "seo_modified": "2026-11-20T16:05:13Z",
+            "focus_keyphrase": "solar garden lights",
+            "synonyms": [
+              "solar lamps",
+              "garden lamps"
+            ],
+            "related_keyphrases": [
+              {
+                "keyphrase": "outdoor lighting",
+                "synonyms": []
+              }
+            ],
+            "seo_title": "%%title%% %%sep%% %%sitename%%",
+            "seo_title_rendered": "How to choose solar garden lights - Example Garden Shop",
+            "meta_description": "Solar garden lights need no cable. Read how to compare brightness, battery life and price, and where to put them.",
+            "meta_description_rendered": "Solar garden lights need no cable. Read how to compare brightness, battery life and price, and where to put them.",
+            "seo_score": 78,
+            "seo_band": "good",
+            "readability_score": 64,
+            "readability_band": "ok",
+            "noindex": false,
+            "noindex_setting": "default",
+            "nofollow": false,
+            "robots_advanced": [],
+            "canonical": null,
+            "cornerstone": true,
+            "breadcrumbs_title": null,
+            "social_title": null,
+            "social_description": null,
+            "social_image": null,
+            "social_image_rendered": "https://example.com/wp-content/uploads/2026/10/garden-lights.jpg",
+            "x_title": null,
+            "x_description": null,
+            "x_image": null,
+            "in_sitemap": true,
+            "links": {
+              "inbound_total": 4,
+              "inbound_text": 2,
+              "inbound_listing": 0,
+              "inbound_archive": 1,
+              "inbound_menu": 1,
+              "outbound_internal": 3,
+              "outbound_external": 1
+            },
+            "analysis": {
+              "seo_score": 78,
+              "readability_score": 64,
+              "rules_version": 2,
+              "current_rules_version": 2,
+              "outdated": false
+            },
+            "noindex_reason": null,
+            "noindex_confirmed": false,
+            "links_in": [
+              {
+                "id": 17,
+                "type": "page",
+                "title": "Garden lighting",
+                "url": "https://example.com/garden-lighting/",
+                "via": "text"
+              }
+            ],
+            "links_out": []
+          }
+        ]
+      },
+      "LinkRef": {
+        "type": "object",
+        "description": "A linked item.",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "url",
+          "via"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The post ID."
+          },
+          "type": {
+            "type": "string",
+            "description": "The content type."
+          },
+          "title": {
+            "type": "string",
+            "description": "The title."
+          },
+          "url": {
+            "type": "string",
+            "description": "The permalink."
+          },
+          "via": {
+            "type": "string",
+            "description": "text: a link in the text. listing: a link only in the rendered page (a listing or a card).",
+            "enum": [
+              "text",
+              "listing"
+            ]
+          }
+        }
+      },
+      "ItemLinks": {
+        "type": "object",
+        "description": "The link counts from the link index. null when the link index does not know the item yet.",
+        "required": [
+          "inbound_total",
+          "inbound_text",
+          "inbound_listing",
+          "inbound_archive",
+          "inbound_menu",
+          "outbound_internal",
+          "outbound_external"
+        ],
+        "properties": {
+          "inbound_total": {
+            "type": "integer",
+            "description": "The number of sources that link to the item: items, listings, archive pages and the menu."
+          },
+          "inbound_text": {
+            "type": "integer",
+            "description": "Other items that link to it in their text."
+          },
+          "inbound_listing": {
+            "type": "integer",
+            "description": "Other items that link to it only in their rendered page (listings, cards)."
+          },
+          "inbound_archive": {
+            "type": "integer",
+            "description": "Archive pages (category pages, content type archives) that link to it."
+          },
+          "inbound_menu": {
+            "type": "integer",
+            "description": "1 when the header or footer menu links to it, else 0."
+          },
+          "outbound_internal": {
+            "type": "integer",
+            "description": "Links in its text to pages of this site."
+          },
+          "outbound_external": {
+            "type": "integer",
+            "description": "Links in its text to other sites."
+          }
+        }
+      },
+      "Term": {
+        "type": "object",
+        "description": "The SEO data of one term.",
+        "required": [
+          "id",
+          "taxonomy",
+          "name",
+          "slug",
+          "url",
+          "count",
+          "seo_modified",
+          "focus_keyphrase",
+          "seo_title",
+          "seo_title_rendered",
+          "meta_description",
+          "meta_description_rendered",
+          "noindex",
+          "noindex_setting",
+          "canonical",
+          "breadcrumbs_title",
+          "social_title",
+          "social_description",
+          "social_image",
+          "x_title",
+          "x_description",
+          "x_image",
+          "in_sitemap"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The term ID."
+          },
+          "taxonomy": {
+            "type": "string",
+            "description": "The taxonomy."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name."
+          },
+          "slug": {
+            "type": "string",
+            "description": "The slug."
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The address of the term archive."
+          },
+          "count": {
+            "type": "integer",
+            "description": "The number of items with this term."
+          },
+          "seo_modified": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The last change of an SEO field. null when no change was recorded.",
+            "format": "date-time"
+          },
+          "focus_keyphrase": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The focus keyphrase."
+          },
+          "seo_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The stored SEO title."
+          },
+          "seo_title_rendered": {
+            "type": "string",
+            "description": "The SEO title as the page head prints it."
+          },
+          "meta_description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The stored meta description."
+          },
+          "meta_description_rendered": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The meta description as the page head prints it."
+          },
+          "noindex": {
+            "type": "boolean",
+            "description": "true: not in search results."
+          },
+          "noindex_setting": {
+            "type": "string",
+            "description": "default, noindex or index.",
+            "enum": [
+              "default",
+              "noindex",
+              "index"
+            ]
+          },
+          "canonical": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The stored canonical URL."
+          },
+          "breadcrumbs_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The breadcrumbs title."
+          },
+          "social_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The Facebook (Open Graph) title."
+          },
+          "social_description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The Facebook (Open Graph) description."
+          },
+          "social_image": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The Facebook (Open Graph) image URL."
+          },
+          "x_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The X title."
+          },
+          "x_description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The X description."
+          },
+          "x_image": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The X image URL."
+          },
+          "in_sitemap": {
+            "type": "boolean",
+            "description": "true: the term is in the XML sitemap."
+          }
+        },
+        "examples": [
+          {
+            "id": 5,
+            "taxonomy": "category",
+            "name": "Lighting",
+            "slug": "lighting",
+            "url": "https://example.com/category/lighting/",
+            "count": 12,
+            "seo_modified": null,
+            "focus_keyphrase": null,
+            "seo_title": null,
+            "seo_title_rendered": "Lighting - Example Garden Shop",
+            "meta_description": null,
+            "meta_description_rendered": null,
+            "noindex": false,
+            "noindex_setting": "default",
+            "canonical": null,
+            "breadcrumbs_title": null,
+            "social_title": null,
+            "social_description": null,
+            "social_image": null,
+            "x_title": null,
+            "x_description": null,
+            "x_image": null,
+            "in_sitemap": true
+          }
+        ]
+      },
+      "LinkedItem": {
+        "type": "object",
+        "description": "An item from the link index.",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "url",
+          "modified",
+          "links"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The post ID."
+          },
+          "type": {
+            "type": "string",
+            "description": "The content type."
+          },
+          "title": {
+            "type": "string",
+            "description": "The title."
+          },
+          "url": {
+            "type": "string",
+            "description": "The permalink."
+          },
+          "modified": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The last change of the item.",
+            "format": "date-time"
+          },
+          "links": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ItemLinks"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The link counts. null when the link index does not know the item yet."
+          }
+        },
+        "examples": [
+          {
+            "id": 88,
+            "type": "page",
+            "title": "Old price list",
+            "url": "https://example.com/old-price-list/",
+            "modified": "2025-03-02T10:00:00Z",
+            "links": {
+              "inbound_total": 0,
+              "inbound_text": 0,
+              "inbound_listing": 0,
+              "inbound_archive": 0,
+              "inbound_menu": 0,
+              "outbound_internal": 2,
+              "outbound_external": 0
+            }
+          }
+        ]
+      },
+      "Sitemaps": {
+        "type": "object",
+        "description": "The XML sitemaps.",
+        "required": [
+          "enabled",
+          "index_url",
+          "images",
+          "total",
+          "sitemaps"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "true: the XML sitemap of OryxSEO is on."
+          },
+          "index_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The address of the sitemap index. null when the sitemap is off."
+          },
+          "images": {
+            "type": "boolean",
+            "description": "true: the sitemaps list the images of each item."
+          },
+          "total": {
+            "type": "integer",
+            "description": "The URLs in all sitemap files."
+          },
+          "sitemaps": {
+            "type": "array",
+            "description": "The sitemap files. Empty when the sitemap is off.",
+            "items": {
+              "type": "object",
+              "description": "One sitemap file.",
+              "required": [
+                "name",
+                "kind",
+                "page",
+                "url",
+                "items"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The post type or the taxonomy."
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "post_type or taxonomy.",
+                  "enum": [
+                    "post_type",
+                    "taxonomy"
+                  ]
+                },
+                "page": {
+                  "type": "integer",
+                  "description": "The page of the file (1,000 URLs on each page)."
+                },
+                "url": {
+                  "type": "string",
+                  "description": "The address of the file."
+                },
+                "items": {
+                  "type": "integer",
+                  "description": "The URLs in the file."
+                }
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "enabled": true,
+            "index_url": "https://example.com/sitemap.xml",
+            "images": true,
+            "total": 69,
+            "sitemaps": [
+              {
+                "name": "post",
+                "kind": "post_type",
+                "page": 1,
+                "url": "https://example.com/post-sitemap.xml",
+                "items": 50
+              },
+              {
+                "name": "page",
+                "kind": "post_type",
+                "page": 1,
+                "url": "https://example.com/page-sitemap.xml",
+                "items": 14
+              },
+              {
+                "name": "category",
+                "kind": "taxonomy",
+                "page": 1,
+                "url": "https://example.com/category-sitemap.xml",
+                "items": 5
+              }
+            ]
+          }
+        ]
+      },
+      "Redirect": {
+        "type": "object",
+        "description": "One redirect.",
+        "required": [
+          "id",
+          "source",
+          "regex",
+          "destination",
+          "code",
+          "query",
+          "status",
+          "automatic",
+          "post_id",
+          "note",
+          "created",
+          "modified",
+          "hits",
+          "last_hit"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The redirect ID."
+          },
+          "source": {
+            "type": "string",
+            "description": "The path (or the regular expression) that the redirect matches."
+          },
+          "regex": {
+            "type": "boolean",
+            "description": "true: source is a regular expression."
+          },
+          "destination": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The destination path or URL. null for 410 and 451."
+          },
+          "code": {
+            "type": "integer",
+            "description": "The HTTP status code.",
+            "enum": [
+              301,
+              302,
+              307,
+              410,
+              451
+            ]
+          },
+          "query": {
+            "type": "string",
+            "description": "The query string mode: ignore, pass or exact.",
+            "enum": [
+              "ignore",
+              "pass",
+              "exact"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "active, off or suggested.",
+            "enum": [
+              "active",
+              "off",
+              "suggested"
+            ]
+          },
+          "automatic": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the plugin made it: slug (a changed URL), trash, import or 404. null: a person made it.",
+            "enum": [
+              "slug",
+              "trash",
+              "import",
+              "404",
+              null
+            ]
+          },
+          "post_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The item that the redirect belongs to."
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The note."
+          },
+          "created": {
+            "type": "string",
+            "description": "The time when it was made.",
+            "format": "date-time"
+          },
+          "modified": {
+            "type": "string",
+            "description": "The last change of the redirect.",
+            "format": "date-time"
+          },
+          "hits": {
+            "type": "integer",
+            "description": "The number of times it redirected."
+          },
+          "last_hit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The last time it redirected.",
+            "format": "date-time"
+          }
+        },
+        "examples": [
+          {
+            "id": 3,
+            "source": "/old-garden-lights/",
+            "regex": false,
+            "destination": "/solar-garden-lights/",
+            "code": 301,
+            "query": "ignore",
+            "status": "active",
+            "automatic": "slug",
+            "post_id": 42,
+            "note": null,
+            "created": "2026-10-20T09:12:44Z",
+            "modified": "2026-10-20T09:12:44Z",
+            "hits": 17,
+            "last_hit": "2026-12-01T18:40:02Z"
+          }
+        ]
+      },
+      "NotFound": {
+        "type": "object",
+        "description": "One path of the 404 log.",
+        "required": [
+          "path",
+          "hits",
+          "first_seen",
+          "last_seen"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "The path, without query string."
+          },
+          "hits": {
+            "type": "integer",
+            "description": "The number of requests."
+          },
+          "first_seen": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first request.",
+            "format": "date-time"
+          },
+          "last_seen": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The last request.",
+            "format": "date-time"
+          }
+        },
+        "examples": [
+          {
+            "path": "/garden-light/",
+            "hits": 5,
+            "first_seen": "2026-11-28T07:01:10Z",
+            "last_seen": "2026-12-01T21:15:00Z"
+          }
+        ]
+      },
+      "Settings": {
+        "type": "object",
+        "description": "The settings that are not secret.",
+        "required": [
+          "separator",
+          "content_types",
+          "taxonomies",
+          "title_templates",
+          "social",
+          "organisation",
+          "verification",
+          "sitemap",
+          "indexnow",
+          "redirects",
+          "breadcrumbs",
+          "attachment_pages"
+        ],
+        "properties": {
+          "separator": {
+            "type": "string",
+            "description": "The title separator."
+          },
+          "content_types": {
+            "type": "array",
+            "description": "The content types with SEO fields.",
+            "items": {
+              "type": "object",
+              "description": "A content type or a taxonomy.",
+              "required": [
+                "name",
+                "label"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The name."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "The label in the language of the site."
+                }
+              }
+            }
+          },
+          "taxonomies": {
+            "type": "array",
+            "description": "The taxonomies with SEO fields.",
+            "items": {
+              "type": "object",
+              "description": "A content type or a taxonomy.",
+              "required": [
+                "name",
+                "label"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The name."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "The label in the language of the site."
+                }
+              }
+            }
+          },
+          "title_templates": {
+            "type": "object",
+            "description": "The templates for each content type, each taxonomy (tax-<name>) and the special pages (home, author, ptarchive, archive, search, 404).",
+            "additionalProperties": {
+              "type": "object",
+              "description": "The templates of one context.",
+              "required": [
+                "title",
+                "description",
+                "noindex",
+                "sitemap",
+                "schema"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "The SEO title template."
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The meta description template."
+                },
+                "noindex": {
+                  "type": "boolean",
+                  "description": "true: noindex by default."
+                },
+                "sitemap": {
+                  "type": "boolean",
+                  "description": "true: in the sitemap."
+                },
+                "schema": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The schema type, for example Article."
+                }
+              }
+            }
+          },
+          "social": {
+            "type": "object",
+            "description": "Social settings.",
+            "required": [
+              "opengraph",
+              "x_cards",
+              "default_image",
+              "facebook_page",
+              "x_site",
+              "profiles"
+            ],
+            "properties": {
+              "opengraph": {
+                "type": "boolean",
+                "description": "Open Graph tags on."
+              },
+              "x_cards": {
+                "type": "boolean",
+                "description": "X card tags on."
+              },
+              "default_image": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The default share image."
+              },
+              "facebook_page": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The Facebook page URL."
+              },
+              "x_site": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The X account of the site."
+              },
+              "profiles": {
+                "type": "array",
+                "description": "Other social profile URLs.",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "organisation": {
+            "type": "object",
+            "description": "The organisation or local business of the schema (public data that the page head prints).",
+            "required": [
+              "type",
+              "name",
+              "alternate_name",
+              "website_alternate_name",
+              "logo",
+              "description",
+              "email",
+              "phone",
+              "street",
+              "locality",
+              "region",
+              "postal_code",
+              "country",
+              "opening_hours",
+              "price_range"
+            ],
+            "properties": {
+              "type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The schema type. null: no organisation schema."
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The name."
+              },
+              "alternate_name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Another name."
+              },
+              "website_alternate_name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Another name of the website."
+              },
+              "logo": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The logo URL."
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The description."
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The public e-mail address."
+              },
+              "phone": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The public telephone number."
+              },
+              "street": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The street address."
+              },
+              "locality": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The town or city."
+              },
+              "region": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The region."
+              },
+              "postal_code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The postal code."
+              },
+              "country": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The country code."
+              },
+              "opening_hours": {
+                "type": "array",
+                "description": "Opening hours, for example \"Mo-Fr 08:00-17:00\".",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "price_range": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The price range."
+              }
+            }
+          },
+          "verification": {
+            "type": "object",
+            "description": "Whether a verification code is set. The codes are not in the answer.",
+            "required": [
+              "google",
+              "bing"
+            ],
+            "properties": {
+              "google": {
+                "type": "boolean",
+                "description": "A Google Search Console code is set."
+              },
+              "bing": {
+                "type": "boolean",
+                "description": "A Bing Webmaster Tools code is set."
+              }
+            }
+          },
+          "sitemap": {
+            "type": "object",
+            "description": "Sitemap settings.",
+            "required": [
+              "enabled",
+              "images"
+            ],
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "description": "The sitemap is on."
+              },
+              "images": {
+                "type": "boolean",
+                "description": "The sitemap lists images."
+              }
+            }
+          },
+          "indexnow": {
+            "type": "object",
+            "description": "IndexNow. The key is never in the answer.",
+            "required": [
+              "enabled"
+            ],
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "description": "IndexNow is on."
+              }
+            }
+          },
+          "redirects": {
+            "type": "object",
+            "description": "Redirect settings.",
+            "required": [
+              "auto_slug",
+              "trash_410",
+              "log_404",
+              "allowed_hosts"
+            ],
+            "properties": {
+              "auto_slug": {
+                "type": "boolean",
+                "description": "A 301 when the URL of a published item changes."
+              },
+              "trash_410": {
+                "type": "boolean",
+                "description": "A 410 suggestion when an item goes to the trash."
+              },
+              "log_404": {
+                "type": "boolean",
+                "description": "The 404 log is on."
+              },
+              "allowed_hosts": {
+                "type": "array",
+                "description": "Other hosts that redirects can go to.",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "breadcrumbs": {
+            "type": "object",
+            "description": "Breadcrumbs settings.",
+            "required": [
+              "home_text",
+              "separator"
+            ],
+            "properties": {
+              "home_text": {
+                "type": "string",
+                "description": "The text of the home crumb."
+              },
+              "separator": {
+                "type": "string",
+                "description": "The separator."
+              }
+            }
+          },
+          "attachment_pages": {
+            "type": "string",
+            "description": "file (redirect to the file), parent (redirect to the item) or off (show the page).",
+            "enum": [
+              "file",
+              "parent",
+              "off"
+            ]
+          }
+        },
+        "examples": [
+          {
+            "separator": "-",
+            "content_types": [
+              {
+                "name": "post",
+                "label": "Posts"
+              },
+              {
+                "name": "page",
+                "label": "Pages"
+              }
+            ],
+            "taxonomies": [
+              {
+                "name": "category",
+                "label": "Categories"
+              }
+            ],
+            "title_templates": {
+              "post": {
+                "title": "%%title%% %%page%% %%sep%% %%sitename%%",
+                "description": null,
+                "noindex": false,
+                "sitemap": true,
+                "schema": "Article"
+              }
+            },
+            "social": {
+              "opengraph": true,
+              "x_cards": true,
+              "default_image": null,
+              "facebook_page": null,
+              "x_site": null,
+              "profiles": []
+            },
+            "organisation": {
+              "type": "LocalBusiness",
+              "name": "Example Garden Shop",
+              "alternate_name": null,
+              "website_alternate_name": null,
+              "logo": null,
+              "description": null,
+              "email": "shop@example.com",
+              "phone": "+44 20 7946 0000",
+              "street": "1 Example Street",
+              "locality": "Exampletown",
+              "region": null,
+              "postal_code": null,
+              "country": "GB",
+              "opening_hours": [
+                "Mo-Fr 08:00-17:00"
+              ],
+              "price_range": null
+            },
+            "verification": {
+              "google": true,
+              "bing": false
+            },
+            "sitemap": {
+              "enabled": true,
+              "images": true
+            },
+            "indexnow": {
+              "enabled": false
+            },
+            "redirects": {
+              "auto_slug": true,
+              "trash_410": true,
+              "log_404": true,
+              "allowed_hosts": []
+            },
+            "breadcrumbs": {
+              "home_text": "Home",
+              "separator": "»"
+            },
+            "attachment_pages": "file"
+          }
+        ]
+      },
+      "ListMeta": {
+        "type": "object",
+        "description": "The page of a list.",
+        "required": [
+          "page",
+          "per_page",
+          "total",
+          "total_pages",
+          "generated_at"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "The page number."
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "Objects on one page."
+          },
+          "total": {
+            "type": "integer",
+            "description": "Objects in the whole list."
+          },
+          "total_pages": {
+            "type": "integer",
+            "description": "Pages in the whole list (0 when the list is empty)."
+          },
+          "generated_at": {
+            "type": "string",
+            "description": "The time of the answer. Use it as modified_after of the next pull.",
+            "format": "date-time"
+          },
+          "link_index_built_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Only /seo/links/orphans: the last full rebuild of the link index. null: never.",
+            "format": "date-time"
+          },
+          "from": {
+            "type": "string",
+            "description": "Only /not-found: the first day of the range.",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "description": "Only /not-found: the last day of the range.",
+            "format": "date"
+          }
+        },
+        "examples": [
+          {
+            "page": 1,
+            "per_page": 50,
+            "total": 1,
+            "total_pages": 1,
+            "generated_at": "2026-12-02T03:00:00Z"
+          }
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "description": "The error format of each route.",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "description": "The error.",
+            "required": [
+              "code",
+              "message",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "A stable snake_case code: invalid_parameter, invalid_date_range, key_in_query, invalid_key, scope_required, https_required, not_found, rate_limited, too_many_failures."
+              },
+              "message": {
+                "type": "string",
+                "description": "A plain sentence. Do not parse it: it can change."
+              },
+              "status": {
+                "type": "integer",
+                "description": "The HTTP status."
+              }
+            }
+          }
+        },
+        "examples": [
+          {
+            "error": {
+              "code": "scope_required",
+              "message": "This key does not have the scope \"redirects:read\". Give the key this scope in SEO → API keys.",
+              "status": 403
+            }
+          }
+        ]
+      }
+    }
+  },
+  "x-scopes": {
+    "seo:read": "Items, terms, scores, the dashboard summary, the link index and the sitemaps.",
+    "redirects:read": "The redirects and the 404 log. The 404 log can hold addresses that visitors typed.",
+    "settings:read": "The settings that are not secret."
+  },
+  "x-rate-limits": {
+    "per_minute": 120,
+    "per_day": 5000,
+    "failed_auth_limit": 20,
+    "failed_auth_window_s": 600,
+    "failed_auth_block_s": 600
+  }
+}

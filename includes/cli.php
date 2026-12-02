@@ -136,13 +136,14 @@ WP_CLI::add_command(
 WP_CLI::add_command(
 	'oryxseo cleanup',
 	static function ( $args, $assoc ) {
-		WP_CLI::confirm( 'Delete the OryxSEO options (settings, redirects, 404 log, IndexNow) and the computed meta? The titles, descriptions and other SEO fields stay.', $assoc );
+		WP_CLI::confirm( 'Delete the OryxSEO options (settings, redirects, 404 log, IndexNow, API keys) and the computed meta? The titles, descriptions and other SEO fields stay.', $assoc );
 		foreach ( oryxseo_option_names() as $name ) {
 			delete_option( $name );
 		}
 		foreach ( ORYXSEO_COMPUTED_META as $key ) {
 			delete_metadata( 'post', 0, $key, '', true );
 		}
+		delete_metadata( 'term', 0, '_oryxseo_modified', '', true );
 		delete_transient( 'oryxseo_link_counts' );
 		wp_clear_scheduled_hook( 'oryxseo_indexnow_send' );
 		WP_CLI::success( 'OryxSEO options and computed meta deleted.' );

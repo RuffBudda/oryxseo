@@ -9,6 +9,7 @@ Thank you for your help. Read this page before you open a pull request.
 - Each user-facing string is translatable with the text domain `oryxseo` (PHP and JavaScript).
 - The code must run on PHP 7.4 and WordPress 6.5.
 - No AI features, no tracking, no requests to outside services without an opt-in and a note in "External services" of `readme.txt`.
+- A new route of the data API goes into the registry `oryxseo_api_routes()` with a scope and a schema. Then run `bin/openapi.sh` and update `docs/api.md`.
 - The JavaScript has no build step. Use the `wp.*` globals and `wp.element.createElement`.
 - When you change a scoring rule, change `SCORE_VERSION` and `ORYXSEO_SCORE_VERSION` and add a test case.
 - Write documentation in short, plain sentences: one instruction in each sentence, active voice.
@@ -39,6 +40,7 @@ cd .dev && docker compose down -v
 ```sh
 node --test tests/unit/          # unit tests of the analysis
 tests/integration/run.sh         # all checks; the test site must run
+bin/openapi.sh                   # write docs/openapi.json after a change of the data API
 bin/plugin-check.sh              # Plugin Check on the release zip
 ```
 

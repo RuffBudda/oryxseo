@@ -298,17 +298,18 @@ function oryxseo_redirect_save( array $in ) {
 			$id = $records ? max( array_map( 'intval', array_keys( $records ) ) ) + 1 : 1;
 		}
 		$records[ $id ] = array(
-			'id'      => $id,
-			'source'  => $source,
-			'regex'   => $regex,
-			'dest'    => $dest,
-			'code'    => $code,
-			'query'   => $query,
-			'note'    => $note,
-			'status'  => $status,
-			'auto'    => $auto,
-			'post'    => absint( $in['post'] ?? ( $records[ $id ]['post'] ?? 0 ) ),
-			'created' => (int) ( $records[ $id ]['created'] ?? time() ),
+			'id'       => $id,
+			'source'   => $source,
+			'regex'    => $regex,
+			'dest'     => $dest,
+			'code'     => $code,
+			'query'    => $query,
+			'note'     => $note,
+			'status'   => $status,
+			'auto'     => $auto,
+			'post'     => absint( $in['post'] ?? ( $records[ $id ]['post'] ?? 0 ) ),
+			'created'  => (int) ( $records[ $id ]['created'] ?? time() ),
+			'modified' => time(),
 		);
 		return array( $records[ $id ], $warnings );
 	} );

@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const ORYXSEO_DB_VERSION = 1;
+const ORYXSEO_DB_VERSION = 2;
 
 /**
  * Activation hook.
@@ -82,6 +82,18 @@ function oryxseo_upgrade() {
 	if ( $from < 1 ) {
 		oryxseo_add_caps();
 	}
+	// Version 2 (1.1.0): each redirect gets a change time ("modified"), for the data API. Older records: the creation time.
+	if ( $from < 2 ) {
+		$records = get_option( 'oryxseo_redirects', array() );
+		if ( is_array( $records ) && $records ) {
+			foreach ( $records as $id => $r ) {
+				if ( is_array( $r ) && ! isset( $r['modified'] ) ) {
+					$records[ $id ]['modified'] = (int) ( $r['created'] ?? time() );
+				}
+			}
+			update_option( 'oryxseo_redirects', $records, false );
+		}
+	}
 	update_option( 'oryxseo_db_version', ORYXSEO_DB_VERSION, false );
 }
 add_action(
@@ -117,8 +129,12 @@ function oryxseo_option_names() {
 		'oryxseo_links_built',
 		'oryxseo_links_site',
 		'oryxseo_links_stale',
+		'oryxseo_api_enabled',
+		'oryxseo_api_secret',
+		'oryxseo_api_keys',
+		'oryxseo_api_events',
 	);
 }
 
 /** Computed post meta. It is safe to delete: the editor and the link index make it again. */
-const ORYXSEO_COMPUTED_META = array( 'oryxseo_score', 'oryxseo_readability', 'oryxseo_score_version', '_oryxseo_words', '_oryxseo_links', '_oryxseo_noindex_ok' );
+const ORYXSEO_COMPUTED_META = array( 'oryxseo_score', 'oryxseo_readability', 'oryxseo_score_version', '_oryxseo_words', '_oryxseo_links', '_oryxseo_noindex_ok', '_oryxseo_modified' );

@@ -4,11 +4,11 @@ Tags: seo, xml sitemap, schema, redirects, meta description
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-SEO without AI: SEO and readability analysis, titles, meta descriptions, schema, social cards, XML sitemaps, redirects and internal links.
+SEO without AI: SEO and readability analysis, titles, meta descriptions, schema, social cards, XML sitemaps, redirects, internal links and a data API.
 
 == Description ==
 
@@ -45,6 +45,14 @@ OryxSEO adds the SEO tools that a content site needs. It uses no AI. The analysi
 * Breadcrumbs: a block, a shortcode and a PHP function.
 * WP-CLI commands: `wp oryxseo status`, `import-yoast`, `migrate-legacy`, `reindex`, `analyse` and `cleanup`.
 
+= Data API (off by default) =
+
+* A read-only REST API for a dashboard or a reporting tool: the dashboard figures, the SEO data of each item and term, orphaned content, the sitemaps, the redirects, the 404 log and the settings that are not secret.
+* API keys in SEO → API keys: a name, scopes, an optional expiry date and an optional list of allowed IP addresses. The plugin shows a key one time and stores only a hash of it.
+* Rate limits, a block after many failed logins, HTTPS only, and no access with a WordPress login: only a key opens the API.
+* Hooks for an activity log: a key was made, changed, revoked or deleted, a key was used from a new address, many failed logins.
+* The documentation, with an OpenAPI 3.1 file: https://github.com/RuffBudda/oryxseo/blob/main/docs/api.md
+
 = How the scores work =
 
 The SEO analysis and the readability analysis follow the same published rules as the analysis of Yoast SEO (the free version, in English). The checks, the limits and the points are the same, so the panel works in a familiar way. A keyphrase also finds its English word forms ("lamp" also finds "lamps"). The analysis is in English only. The documentation lists each check with its limits.
@@ -57,7 +65,7 @@ OryxSEO is not affiliated with or endorsed by Yoast or Newfold Digital.
 
 = Privacy =
 
-OryxSEO sends no data to the developer and has no tracking. The front end gets no OryxSEO JavaScript and no OryxSEO CSS. The 404 log keeps only the path: no query string, no IP address and no browser data.
+OryxSEO sends no data to the developer and has no tracking. The data API only answers requests that carry a key that you made; it sends nothing by itself. The front end gets no OryxSEO JavaScript and no OryxSEO CSS. The 404 log keeps only the path: no query string, no IP address and no browser data.
 
 == External services ==
 
@@ -109,6 +117,10 @@ Deactivation deletes nothing. When you delete the plugin, OryxSEO deletes its se
 
 Add the block "Breadcrumbs (OryxSEO)", the shortcode `[oryxseo_breadcrumbs]` or the PHP function `oryxseo_breadcrumbs_html()` to your theme. The BreadcrumbList schema is always in the page head.
 
+= Does the data API send my data anywhere? =
+
+No. The data API is off by default, and it never sends data by itself. When you turn it on, it only answers requests that carry an API key that you made in SEO → API keys. It answers only over HTTPS and gives only the data of the scopes of the key: never the content of your items, never drafts (unless the key asks for them), never the IndexNow key. When you revoke or delete a key, it stops at once. Turn the API off and the addresses of the API do not exist.
+
 = How do I report a security problem? =
 
 Use the private security advisories of the GitHub repository: https://github.com/RuffBudda/oryxseo/security/advisories/new
@@ -120,13 +132,23 @@ Use the private security advisories of the GitHub repository: https://github.com
 3. The redirect manager.
 4. The settings: title templates for each content type.
 5. The XML sitemap index.
+6. The API keys: turn on the read-only data API and manage the keys.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: a read-only data API (off by default) at /wp-json/oryxseo/data/v1/, with API keys in SEO → API keys. Routes for the dashboard summary, items, terms, orphaned content, sitemaps, redirects, the 404 log and the settings. OpenAPI 3.1 document included.
+* New: actions for an activity log: oryxseo_api_key_created, oryxseo_api_key_changed, oryxseo_api_key_revoked, oryxseo_api_key_deleted, oryxseo_api_auth_failed_burst and oryxseo_api_key_new_address. Filters: oryxseo_api_client_ip and oryxseo_api_rate_limits.
+* New: each redirect records the time of its last change.
+* New: OryxSEO records when the SEO fields of an item or a term change (for the incremental pull of the API).
 
 = 1.0.0 =
 * First public version.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds a read-only data API with API keys. It is off by default. Your data stays as it is.
 
 = 1.0.0 =
 First public version.

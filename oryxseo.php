@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       OryxSEO
  * Plugin URI:        https://github.com/RuffBudda/oryxseo
- * Description:       SEO for WordPress: editor panel with SEO and readability analysis, titles, meta descriptions, schema, social cards, XML sitemaps, redirects, IndexNow and internal links. No AI.
- * Version:           1.0.0
+ * Description:       SEO for WordPress: editor panel with SEO and readability analysis, titles, meta descriptions, schema, social cards, XML sitemaps, redirects, IndexNow, internal links and a read-only data API. No AI.
+ * Version:           1.1.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Oryx Doors & Windows
@@ -32,12 +32,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ORYXSEO_VERSION', '1.0.0' );
+define( 'ORYXSEO_VERSION', '1.1.0' );
 define( 'ORYXSEO_FILE', __FILE__ );
 define( 'ORYXSEO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ORYXSEO_URL', plugin_dir_url( __FILE__ ) );
 
-foreach ( array( 'capabilities', 'install', 'data', 'head', 'schema', 'sitemaps', 'breadcrumbs', 'redirects', 'indexnow', 'links', 'editor', 'classic', 'admin', 'dashboard', 'settings', 'redirects-admin', 'import-yoast', 'migrate-legacy', 'compat', 'cli' ) as $oryxseo_part ) {
+foreach ( array( 'capabilities', 'install', 'data', 'head', 'schema', 'sitemaps', 'breadcrumbs', 'redirects', 'indexnow', 'links', 'editor', 'classic', 'admin', 'dashboard', 'settings', 'redirects-admin', 'api-keys', 'api-data', 'api-keys-admin', 'import-yoast', 'migrate-legacy', 'compat', 'cli' ) as $oryxseo_part ) {
 	require_once ORYXSEO_DIR . 'includes/' . $oryxseo_part . '.php';
 }
 unset( $oryxseo_part );
