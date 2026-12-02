@@ -1,0 +1,3141 @@
+# Copyright (C) 2026 Oryx Doors & Windows
+# This file is distributed under the GPL-3.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: OryxSEO 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/RuffBudda/oryxseo/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-02T07:20:54+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: oryxseo\n"
+
+#. Plugin Name of the plugin
+#: oryxseo.php
+msgid "OryxSEO"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: oryxseo.php
+msgid "https://github.com/RuffBudda/oryxseo"
+msgstr ""
+
+#. Description of the plugin
+#: oryxseo.php
+msgid "SEO for WordPress: editor panel with SEO and readability analysis, titles, meta descriptions, schema, social cards, XML sitemaps, redirects, IndexNow and internal links. No AI."
+msgstr ""
+
+#. Author of the plugin
+#: oryxseo.php
+msgid "Oryx Doors & Windows"
+msgstr ""
+
+#. Author URI of the plugin
+#: oryxseo.php
+msgid "https://oryxdoors.com"
+msgstr ""
+
+#: includes/admin.php:38
+#: includes/dashboard.php:267
+#: includes/dashboard.php:389
+#: includes/dashboard.php:404
+#: assets/js/classic.js:19
+#: assets/js/editor.js:37
+msgid "Good"
+msgstr ""
+
+#: includes/admin.php:39
+#: includes/dashboard.php:390
+#: includes/dashboard.php:405
+#: assets/js/classic.js:20
+#: assets/js/editor.js:38
+msgid "OK"
+msgstr ""
+
+#: includes/admin.php:40
+#: assets/js/classic.js:21
+#: assets/js/editor.js:39
+msgid "Needs improvement"
+msgstr ""
+
+#: includes/admin.php:41
+#: includes/dashboard.php:393
+#: includes/dashboard.php:407
+msgid "Not analysed"
+msgstr ""
+
+#: includes/admin.php:164
+#: includes/admin.php:280
+#: includes/dashboard.php:392
+#: includes/dashboard.php:625
+msgid "No focus keyphrase"
+msgstr ""
+
+#: includes/admin.php:207
+msgid "OryxSEO by Oryx Doors & Windows"
+msgstr ""
+
+#: includes/admin.php:223
+#: includes/admin.php:448
+#: includes/classic.php:22
+#: includes/dashboard.php:16
+#: assets/js/editor.js:622
+#: assets/js/editor.js:623
+#: assets/js/editor.js:626
+#: assets/js/editor.js:651
+msgid "SEO"
+msgstr ""
+
+#: includes/admin.php:224
+#: includes/dashboard.php:402
+#: assets/js/editor.js:626
+#: assets/js/editor.js:630
+msgid "Readability"
+msgstr ""
+
+#: includes/admin.php:234
+#: assets/js/editor.js:483
+msgid "Cornerstone"
+msgstr ""
+
+#: includes/admin.php:237
+#: includes/admin.php:281
+msgid "Not in search results"
+msgstr ""
+
+#: includes/admin.php:271
+msgid "All SEO scores"
+msgstr ""
+
+#: includes/admin.php:272
+msgid "SEO: Needs improvement"
+msgstr ""
+
+#: includes/admin.php:273
+msgid "SEO: OK"
+msgstr ""
+
+#: includes/admin.php:274
+msgid "SEO: Good"
+msgstr ""
+
+#: includes/admin.php:275
+msgid "SEO: Not analysed"
+msgstr ""
+
+#: includes/admin.php:276
+msgid "Readability: Needs improvement"
+msgstr ""
+
+#: includes/admin.php:277
+msgid "Readability: OK"
+msgstr ""
+
+#: includes/admin.php:278
+msgid "Readability: Good"
+msgstr ""
+
+#: includes/admin.php:279
+msgid "Readability: Not analysed"
+msgstr ""
+
+#: includes/admin.php:282
+#: assets/js/editor.js:571
+msgid "Cornerstone content"
+msgstr ""
+
+#: includes/admin.php:298
+msgid "Filter by SEO"
+msgstr ""
+
+#: includes/admin.php:412
+#: includes/classic.php:100
+#: includes/settings.php:629
+#: assets/js/editor.js:361
+msgid "SEO title"
+msgstr ""
+
+#: includes/admin.php:412
+msgid "Empty: the template from SEO → Settings."
+msgstr ""
+
+#: includes/admin.php:413
+#: includes/classic.php:109
+#: includes/settings.php:629
+#: assets/js/editor.js:371
+msgid "Meta description"
+msgstr ""
+
+#: includes/admin.php:413
+#: includes/classic.php:113
+msgid "Write 120 to 156 characters."
+msgstr ""
+
+#: includes/admin.php:414
+#: includes/classic.php:91
+#: includes/classic.php:92
+#: assets/js/editor.js:563
+#: assets/js/editor.js:564
+#: assets/js/editor.js:654
+msgid "Focus keyphrase"
+msgstr ""
+
+#: includes/admin.php:415
+#: includes/classic.php:176
+#: assets/js/editor.js:416
+msgid "Breadcrumbs title"
+msgstr ""
+
+#: includes/admin.php:416
+msgid "Show in search results?"
+msgstr ""
+
+#: includes/admin.php:417
+#: includes/classic.php:167
+#: assets/js/editor.js:446
+msgid "Canonical URL"
+msgstr ""
+
+#: includes/admin.php:417
+msgid "Empty: the URL of this term."
+msgstr ""
+
+#: includes/admin.php:418
+#: assets/js/editor.js:546
+msgid "Social title"
+msgstr ""
+
+#: includes/admin.php:418
+msgid "Facebook and other networks. Empty: the SEO title."
+msgstr ""
+
+#: includes/admin.php:419
+#: includes/classic.php:127
+#: assets/js/editor.js:547
+msgid "Social description"
+msgstr ""
+
+#: includes/admin.php:419
+msgid "Empty: the meta description."
+msgstr ""
+
+#: includes/admin.php:420
+#: includes/classic.php:131
+msgid "Social image URL"
+msgstr ""
+
+#: includes/admin.php:420
+msgid "Empty: the default image (SEO → Settings)."
+msgstr ""
+
+#: includes/admin.php:421
+#: includes/classic.php:137
+#: assets/js/editor.js:551
+msgid "X title"
+msgstr ""
+
+#: includes/admin.php:421
+msgid "Empty: the social title."
+msgstr ""
+
+#: includes/admin.php:422
+#: includes/classic.php:138
+#: assets/js/editor.js:552
+msgid "X description"
+msgstr ""
+
+#: includes/admin.php:422
+msgid "Empty: the social description."
+msgstr ""
+
+#: includes/admin.php:423
+#: includes/classic.php:139
+msgid "X image URL"
+msgstr ""
+
+#: includes/admin.php:423
+msgid "Empty: the social image."
+msgstr ""
+
+#: includes/admin.php:459
+#: includes/admin.php:465
+#: includes/classic.php:145
+#: includes/classic.php:151
+#: assets/js/editor.js:428
+#: assets/js/editor.js:430
+#: assets/js/editor.js:437
+msgid "No"
+msgstr ""
+
+#: includes/admin.php:459
+#: includes/admin.php:464
+#: includes/classic.php:145
+#: includes/classic.php:150
+#: assets/js/editor.js:428
+#: assets/js/editor.js:429
+#: assets/js/editor.js:437
+msgid "Yes"
+msgstr ""
+
+#. translators: %s: Yes or No.
+#: includes/admin.php:463
+#, php-format
+msgid "Default for this taxonomy (%s)"
+msgstr ""
+
+#: includes/breadcrumbs.php:38
+msgid "Breadcrumbs"
+msgstr ""
+
+#: includes/breadcrumbs.php:57
+#: assets/js/breadcrumbs-block.js:15
+msgid "Breadcrumbs (OryxSEO)"
+msgstr ""
+
+#: includes/breadcrumbs.php:59
+msgid "The path from the home page to this page. Uses the breadcrumbs titles from the SEO panel."
+msgstr ""
+
+#: includes/classic.php:92
+#: assets/js/editor.js:564
+msgid "The search phrase this item must rank for."
+msgstr ""
+
+#: includes/classic.php:93
+#: assets/js/editor.js:392
+#: assets/js/editor.js:565
+msgid "Synonyms (separate them with commas)"
+msgstr ""
+
+#: includes/classic.php:95
+#: includes/classic.php:96
+msgid "Google preview"
+msgstr ""
+
+#: includes/classic.php:103
+msgid "Empty: the template of the content type. Variables such as %%title%% and %%sep%% work here."
+msgstr ""
+
+#: includes/classic.php:118
+msgid "Mark as cornerstone content (stricter analysis)"
+msgstr ""
+
+#: includes/classic.php:120
+#: assets/js/classic.js:181
+#: assets/js/editor.js:566
+#: assets/js/editor.js:568
+#: assets/js/editor.js:652
+msgid "SEO analysis"
+msgstr ""
+
+#: includes/classic.php:121
+#: assets/js/classic.js:182
+#: assets/js/editor.js:629
+#: assets/js/editor.js:653
+msgid "Readability analysis"
+msgstr ""
+
+#: includes/classic.php:122
+#: includes/dashboard.php:453
+msgid "The analysis needs JavaScript."
+msgstr ""
+
+#: includes/classic.php:125
+#: assets/js/editor.js:634
+msgid "Social appearance"
+msgstr ""
+
+#: includes/classic.php:126
+msgid "Social title (Facebook, LinkedIn)"
+msgstr ""
+
+#: includes/classic.php:134
+msgid "Empty: the featured image, else the default image of the site."
+msgstr ""
+
+#: includes/classic.php:142
+#: includes/settings.php:23
+#: assets/js/editor.js:581
+msgid "Advanced"
+msgstr ""
+
+#: includes/classic.php:146
+#: assets/js/editor.js:423
+msgid "Show this item in search results?"
+msgstr ""
+
+#. translators: 1: content type, 2: Yes or No.
+#: includes/classic.php:149
+#: assets/js/editor.js:428
+#, php-format,js-format
+msgid "Default for %1$s (%2$s)"
+msgstr ""
+
+#: includes/classic.php:157
+msgid "Search engines must not follow the links on this item (nofollow)"
+msgstr ""
+
+#: includes/classic.php:159
+#: assets/js/editor.js:440
+msgid "Meta robots advanced"
+msgstr ""
+
+#: includes/classic.php:170
+msgid "Empty: the URL of this item."
+msgstr ""
+
+#: includes/classic.php:174
+#: assets/js/editor.js:419
+msgid "Only editors and administrators can change the robots and canonical settings."
+msgstr ""
+
+#. translators: %s: names of SEO plugins.
+#: includes/compat.php:61
+#, php-format
+msgid "Another SEO plugin is active: %s. Two SEO plugins print duplicate title, description, social and schema tags. Use one SEO plugin: import the data (SEO → Settings → Tools), then deactivate the other plugin."
+msgstr ""
+
+#: includes/compat.php:65
+msgid "Dismiss this notice"
+msgstr ""
+
+#: includes/compat.php:73
+#: includes/dashboard.php:60
+#: includes/dashboard.php:92
+#: includes/redirects-admin.php:37
+#: includes/redirects-admin.php:54
+#: includes/settings.php:91
+#: includes/settings.php:216
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/dashboard.php:17
+#: includes/dashboard.php:46
+msgid "SEO dashboard"
+msgstr ""
+
+#: includes/dashboard.php:17
+msgid "Dashboard"
+msgstr ""
+
+#. translators: %d: number of redirects.
+#: includes/dashboard.php:18
+#: includes/dashboard.php:503
+#: includes/dashboard.php:835
+#: includes/redirects-admin.php:244
+#: includes/settings.php:516
+msgid "Redirects"
+msgstr ""
+
+#: includes/dashboard.php:19
+#: includes/settings.php:330
+msgid "SEO settings"
+msgstr ""
+
+#: includes/dashboard.php:19
+#: includes/dashboard.php:838
+msgid "Settings"
+msgstr ""
+
+#: includes/dashboard.php:44
+#: includes/redirects-admin.php:217
+#: includes/settings.php:324
+msgid "You do not have permission to see this page."
+msgstr ""
+
+#. translators: %d: number of items.
+#: includes/dashboard.php:67
+#, php-format
+msgid "The link index was rebuilt for %d item, the archive pages and the menus."
+msgid_plural "The link index was rebuilt for %d items, the archive pages and the menus."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of pages.
+#: includes/dashboard.php:70
+#, php-format
+msgid "%d page could not be read."
+msgid_plural "%d pages could not be read."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/dashboard.php:89
+msgid "The link has expired. Reload the dashboard and try again."
+msgstr ""
+
+#. translators: %s: title of an item.
+#: includes/dashboard.php:98
+#, php-format
+msgid "\"%s\" is back in the list of items to check."
+msgstr ""
+
+#: includes/dashboard.php:101
+msgid "This item is in search results. There is nothing to confirm."
+msgstr ""
+
+#. translators: %s: title of an item.
+#: includes/dashboard.php:105
+#, php-format
+msgid "\"%s\" is now in the list \"Hidden from search on purpose\"."
+msgstr ""
+
+#. translators: %d: number of items.
+#: includes/dashboard.php:250
+#, php-format
+msgid "Show all (%d)"
+msgstr ""
+
+#: includes/dashboard.php:264
+msgid "Problem"
+msgstr ""
+
+#: includes/dashboard.php:265
+msgid "Check"
+msgstr ""
+
+#: includes/dashboard.php:266
+#: includes/dashboard.php:293
+msgid "Suggestion"
+msgstr ""
+
+#: includes/dashboard.php:350
+msgid "Undo"
+msgstr ""
+
+#: includes/dashboard.php:350
+msgid "This is correct"
+msgstr ""
+
+#: includes/dashboard.php:367
+msgid "The state of the SEO of the published content. The scores come from the analysis in the editor: red, orange and green, as in the SEO panel."
+msgstr ""
+
+#: includes/dashboard.php:387
+msgid "SEO scores"
+msgstr ""
+
+#: includes/dashboard.php:391
+#: includes/dashboard.php:406
+msgid "Needs work"
+msgstr ""
+
+#: includes/dashboard.php:394
+#: includes/dashboard.php:408
+msgid "Older rules: analyse again"
+msgstr ""
+
+#: includes/dashboard.php:419
+msgid "Published content"
+msgstr ""
+
+#. translators: %d: number of items.
+#: includes/dashboard.php:421
+#, php-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of items.
+#: includes/dashboard.php:441
+#, php-format
+msgid "%d item has no scores yet."
+msgid_plural "%d items have no scores yet."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of items.
+#: includes/dashboard.php:445
+#, php-format
+msgid "Scores were computed with older rules: analyse again (%d item)."
+msgid_plural "Scores were computed with older rules: analyse again (%d items)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/dashboard.php:448
+#: assets/js/dashboard.js:106
+msgid "All items have scores from the current rules."
+msgstr ""
+
+#: includes/dashboard.php:449
+msgid "Analyse all content"
+msgstr ""
+
+#: includes/dashboard.php:450
+#: includes/redirects-admin.php:323
+msgid "Cancel"
+msgstr ""
+
+#: includes/dashboard.php:451
+msgid "Also analyse items that have scores"
+msgstr ""
+
+#: includes/dashboard.php:461
+msgid "Link index"
+msgstr ""
+
+#. translators: %s: date and time, or "never".
+#: includes/dashboard.php:463
+#, php-format
+msgid "Last full rebuild: %s"
+msgstr ""
+
+#. translators: %s: date and time, or "never".
+#: includes/dashboard.php:463
+msgid "never"
+msgstr ""
+
+#: includes/dashboard.php:465
+msgid "Rebuild once to count the links from listings, archive pages and menus."
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/dashboard.php:468
+#, php-format
+msgid "Content, terms or menus changed on %s. Rebuild for exact numbers."
+msgstr ""
+
+#: includes/dashboard.php:473
+msgid "Rebuild the link index"
+msgstr ""
+
+#: includes/dashboard.php:475
+msgid "Each save updates the links in the text of its item. The rebuild also reads listings, archive pages and menus."
+msgstr ""
+
+#: includes/dashboard.php:491
+#: includes/redirects-admin.php:318
+msgid "Status"
+msgstr ""
+
+#: includes/dashboard.php:493
+#: includes/settings.php:372
+#: includes/settings.php:487
+msgid "Sitemap"
+msgstr ""
+
+#: includes/dashboard.php:493
+msgid "off"
+msgstr ""
+
+#. translators: 1: date, 2: result.
+#: includes/dashboard.php:496
+#, php-format
+msgid "on, last ping %1$s: %2$s"
+msgstr ""
+
+#. translators: 1: date, 2: result.
+#: includes/dashboard.php:496
+msgid "on, no pings yet"
+msgstr ""
+
+#. translators: %s: the reason.
+#: includes/dashboard.php:499
+#, php-format
+msgid "not sending (%s)"
+msgstr ""
+
+#: includes/dashboard.php:501
+#: includes/settings.php:493
+#: includes/settings.php:495
+msgid "IndexNow"
+msgstr ""
+
+#. translators: %d: number of redirects.
+#: includes/dashboard.php:503
+#, php-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/dashboard.php:505
+msgid "Yoast SEO import"
+msgstr ""
+
+#: includes/dashboard.php:543
+msgid "Orphaned content"
+msgstr ""
+
+#: includes/dashboard.php:543
+msgid "No item, listing, archive page or menu links to these items. Visitors and search engines cannot find them. Add a link from a related item or a menu."
+msgstr ""
+
+#: includes/dashboard.php:543
+msgid "No orphaned content: each published item has a link to it."
+msgstr ""
+
+#: includes/dashboard.php:555
+msgid "Not in search results: check these"
+msgstr ""
+
+#: includes/dashboard.php:557
+msgid "These items have \"noindex\", so search engines do not show them. If that is wrong, open the item and change \"Show in search results\" in the Advanced part of the SEO panel. If it is correct, select \"This is correct\"."
+msgstr ""
+
+#: includes/dashboard.php:558
+msgid "Each item that is hidden from search results is hidden on purpose."
+msgstr ""
+
+#: includes/dashboard.php:572
+msgid "No meta description"
+msgstr ""
+
+#: includes/dashboard.php:572
+msgid "Search engines then write their own snippet from the text. Write a description of 120 to 156 characters in the SEO panel."
+msgstr ""
+
+#: includes/dashboard.php:572
+msgid "Each item has a meta description."
+msgstr ""
+
+#: includes/dashboard.php:590
+msgid "SEO score: needs work"
+msgstr ""
+
+#: includes/dashboard.php:590
+msgid "The SEO analysis found many problems. Open the item and read the \"Problems\" in the SEO tab."
+msgstr ""
+
+#: includes/dashboard.php:590
+msgid "No item has a low SEO score."
+msgstr ""
+
+#: includes/dashboard.php:591
+msgid "Readability: needs work"
+msgstr ""
+
+#: includes/dashboard.php:591
+msgid "The text is hard to read. Open the item and read the \"Problems\" in the Readability tab."
+msgstr ""
+
+#: includes/dashboard.php:591
+msgid "No item has a low readability score."
+msgstr ""
+
+#: includes/dashboard.php:594
+msgid "Same SEO title"
+msgstr ""
+
+#: includes/dashboard.php:594
+msgid "Two or more items have the same title in search results. Give each item its own title."
+msgstr ""
+
+#: includes/dashboard.php:594
+msgid "Each SEO title is different."
+msgstr ""
+
+#: includes/dashboard.php:595
+msgid "Same meta description"
+msgstr ""
+
+#: includes/dashboard.php:595
+msgid "Two or more items have the same description in search results. Give each item its own description."
+msgstr ""
+
+#: includes/dashboard.php:595
+msgid "Each meta description is different."
+msgstr ""
+
+#: includes/dashboard.php:596
+msgid "Same focus keyphrase"
+msgstr ""
+
+#: includes/dashboard.php:596
+msgid "Items with the same keyphrase compete with each other in search results. Give each item its own keyphrase."
+msgstr ""
+
+#: includes/dashboard.php:596
+msgid "Each focus keyphrase is different."
+msgstr ""
+
+#. translators: %d: number of groups.
+#: includes/dashboard.php:607
+#, php-format
+msgid "And %d more groups."
+msgstr ""
+
+#. translators: %d: number of groups.
+#: includes/dashboard.php:614
+#, php-format
+msgid "Groups: %d."
+msgstr ""
+
+#: includes/dashboard.php:625
+msgid "Without a keyphrase there is no SEO score. Enter the search phrase that the item must rank for."
+msgstr ""
+
+#: includes/dashboard.php:625
+msgid "Each item has a focus keyphrase."
+msgstr ""
+
+#: includes/dashboard.php:631
+msgid "Pages the link index could not read"
+msgstr ""
+
+#: includes/dashboard.php:633
+msgid "Their links are not counted."
+msgstr ""
+
+#: includes/dashboard.php:650
+msgid "Linked only from listings or menus"
+msgstr ""
+
+#: includes/dashboard.php:652
+msgid "Visitors find these items, but no other item links to them in its text. A link in a related text helps search engines see what the item is about."
+msgstr ""
+
+#: includes/dashboard.php:674
+msgid "No cornerstone content"
+msgstr ""
+
+#: includes/dashboard.php:676
+msgid "Mark your most important items (for example 3 to 10 pages) as cornerstone content in the SEO panel. The analysis is then stricter for them."
+msgstr ""
+
+#: includes/dashboard.php:677
+msgid "Cornerstone items show here when nobody changed them in 6 months."
+msgstr ""
+
+#: includes/dashboard.php:681
+msgid "Cornerstone content not updated in 6 months"
+msgstr ""
+
+#: includes/dashboard.php:683
+msgid "Cornerstone content must stay current. Read it again, update it and save it."
+msgstr ""
+
+#. translators: %s: date.
+#: includes/dashboard.php:688
+#, php-format
+msgid "changed %s"
+msgstr ""
+
+#: includes/dashboard.php:703
+msgid "No own social image"
+msgstr ""
+
+#: includes/dashboard.php:705
+msgid "Facebook, LinkedIn and messaging apps show the default image of the site (or no image) for these items. Set a featured image or a social image (SEO panel, tab Social)."
+msgstr ""
+
+#: includes/dashboard.php:719
+msgid "Meta description too short or too long"
+msgstr ""
+
+#: includes/dashboard.php:721
+msgid "Search results show about 120 to 156 characters. A shorter text wastes space; a longer text is cut."
+msgstr ""
+
+#. translators: %d: number of characters.
+#: includes/dashboard.php:727
+#: includes/settings.php:642
+#, php-format
+msgid "%d character"
+msgid_plural "%d characters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/dashboard.php:742
+msgid "SEO score: OK, can be good"
+msgstr ""
+
+#: includes/dashboard.php:744
+msgid "Small changes can make the score good. Open the item and read the \"Improvements\" in the SEO tab."
+msgstr ""
+
+#. translators: %d: number of hits.
+#: includes/dashboard.php:761
+#, php-format
+msgid "%d hit"
+msgid_plural "%d hits"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of addresses.
+#: includes/dashboard.php:764
+#, php-format
+msgid "Open the 404 log (%d addresses)"
+msgstr ""
+
+#: includes/dashboard.php:766
+msgid "Pages not found (404)"
+msgstr ""
+
+#: includes/dashboard.php:768
+msgid "Visitors or search engines asked for these addresses. Add a redirect when a page moved."
+msgstr ""
+
+#: includes/dashboard.php:774
+msgid "Needs attention"
+msgstr ""
+
+#: includes/dashboard.php:778
+msgid "Nothing needs attention."
+msgstr ""
+
+#: includes/dashboard.php:783
+msgid "Suggestions"
+msgstr ""
+
+#: includes/dashboard.php:783
+msgid "Not errors. Each one can make the site a little better. Open a suggestion to see the items."
+msgstr ""
+
+#: includes/dashboard.php:790
+msgid "Hidden from search on purpose"
+msgstr ""
+
+#. translators: 1: user name, 2: date.
+#: includes/dashboard.php:798
+#, php-format
+msgid "Confirmed by %1$s on %2$s."
+msgstr ""
+
+#. translators: 1: user name, 2: date.
+#: includes/dashboard.php:798
+msgid "a user"
+msgstr ""
+
+#: includes/dashboard.php:802
+msgid "Search results and the \"page not found\" page"
+msgstr ""
+
+#: includes/dashboard.php:802
+msgid "Always hidden. They are not content items."
+msgstr ""
+
+#: includes/dashboard.php:804
+msgid "All good"
+msgstr ""
+
+#: includes/dashboard.php:812
+msgid "No check is fully good yet."
+msgstr ""
+
+#. translators: %d: number of items.
+#: includes/dashboard.php:824
+#, php-format
+msgid "Links per item (%d items)"
+msgstr ""
+
+#. translators: %d: number of items.
+#: includes/dashboard.php:824
+msgid "Links per item"
+msgstr ""
+
+#: includes/dashboard.php:825
+#: includes/settings.php:629
+msgid "Item"
+msgstr ""
+
+#: includes/dashboard.php:825
+msgid "In-text links to it"
+msgstr ""
+
+#: includes/dashboard.php:825
+msgid "All links to it"
+msgstr ""
+
+#: includes/dashboard.php:825
+msgid "From"
+msgstr ""
+
+#: includes/dashboard.php:825
+msgid "Internal links out"
+msgstr ""
+
+#: includes/dashboard.php:825
+#: assets/js/analysis.js:1742
+msgid "Outbound links"
+msgstr ""
+
+#: includes/dashboard.php:827
+msgid "front page"
+msgstr ""
+
+#: includes/dashboard.php:839
+#: includes/settings.php:24
+msgid "Tools"
+msgstr ""
+
+#: includes/dashboard.php:840
+#: includes/settings.php:25
+msgid "Bulk editor"
+msgstr ""
+
+#: includes/dashboard.php:843
+#: includes/settings.php:473
+msgid "Google Search Console"
+msgstr ""
+
+#: includes/dashboard.php:844
+#: includes/settings.php:474
+msgid "Bing Webmaster Tools"
+msgstr ""
+
+#: includes/dashboard.php:845
+msgid "Rich results test"
+msgstr ""
+
+#: includes/dashboard.php:847
+msgid "Quick links"
+msgstr ""
+
+#: includes/dashboard.php:852
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/data.php:185
+#: includes/data.php:1405
+#: assets/js/breadcrumbs-block.js:22
+msgid "Home"
+msgstr ""
+
+#: includes/data.php:906
+msgid "The title of the item"
+msgstr ""
+
+#: includes/data.php:907
+msgid "The title of the parent item"
+msgstr ""
+
+#: includes/data.php:908
+msgid "The site name"
+msgstr ""
+
+#: includes/data.php:909
+msgid "The tagline of the site"
+msgstr ""
+
+#: includes/data.php:910
+msgid "The separator"
+msgstr ""
+
+#: includes/data.php:911
+msgid "The page number on page 2 and after, for example \"- Page 2 of 4\""
+msgstr ""
+
+#: includes/data.php:912
+msgid "The excerpt, or the start of the text"
+msgstr ""
+
+#: includes/data.php:913
+msgid "The name of the term"
+msgstr ""
+
+#: includes/data.php:914
+msgid "The description of the term"
+msgstr ""
+
+#: includes/data.php:915
+msgid "The terms of the item"
+msgstr ""
+
+#: includes/data.php:916
+msgid "The name of the author"
+msgstr ""
+
+#: includes/data.php:917
+msgid "The search words"
+msgstr ""
+
+#: includes/data.php:918
+msgid "The content type, singular"
+msgstr ""
+
+#: includes/data.php:919
+msgid "The content type, plural"
+msgstr ""
+
+#: includes/data.php:920
+msgid "The publication date, or the date of a date archive"
+msgstr ""
+
+#: includes/data.php:921
+msgid "The date of the last change"
+msgstr ""
+
+#: includes/data.php:922
+msgid "The current year"
+msgstr ""
+
+#: includes/data.php:923
+msgid "The current month"
+msgstr ""
+
+#. translators: 1: page number, 2: number of pages.
+#: includes/data.php:958
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#. translators: %d: page number.
+#: includes/data.php:958
+#, php-format
+msgid "Page %d"
+msgstr ""
+
+#. translators: %s: name of a content type, for example "Pages".
+#: includes/data.php:1209
+#, php-format
+msgid "The setting for all items of the type \"%s\" (SEO → Settings)."
+msgstr ""
+
+#. translators: %s: the search words.
+#: includes/data.php:1440
+#, php-format
+msgid "Search results for \"%s\""
+msgstr ""
+
+#: includes/data.php:1442
+msgid "Page not found"
+msgstr ""
+
+#: includes/editor.php:86
+msgid "Page"
+msgstr ""
+
+#. translators: 1: page number, 2: number of pages.
+#: includes/editor.php:87
+#: includes/redirects-admin.php:369
+#: includes/settings.php:654
+msgid "Pages"
+msgstr ""
+
+#: includes/head.php:165
+msgid "Est. reading time"
+msgstr ""
+
+#. translators: %d: number of minutes.
+#: includes/head.php:167
+#: assets/js/editor.js:591
+#, php-format,js-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/import-yoast.php:150
+#: includes/settings.php:372
+msgid "Content"
+msgstr ""
+
+#: includes/import-yoast.php:151
+msgid "Terms"
+msgstr ""
+
+#. translators: 1: Content or Terms, 2: number copied, 3: number already the same, 4: number replaced, 5: number of conflicts.
+#: includes/import-yoast.php:155
+#, php-format
+msgid "%1$s: %2$d copied, %3$d already the same, %4$d replaced, %5$d conflicts (the OryxSEO value was kept)."
+msgstr ""
+
+#: includes/import-yoast.php:158
+msgid "Settings: already the same."
+msgstr ""
+
+#: includes/import-yoast.php:159
+msgid "Settings: would be copied."
+msgstr ""
+
+#: includes/import-yoast.php:160
+msgid "Settings: copied."
+msgstr ""
+
+#: includes/indexnow.php:36
+msgid "IndexNow is off"
+msgstr ""
+
+#. translators: %s: host name.
+#: includes/indexnow.php:41
+#, php-format
+msgid "local host %s"
+msgstr ""
+
+#. translators: %s: IP address.
+#: includes/indexnow.php:45
+#, php-format
+msgid "private address %s"
+msgstr ""
+
+#. translators: %s: environment type, for example "staging".
+#: includes/indexnow.php:49
+#, php-format
+msgid "not a production site (%s)"
+msgstr ""
+
+#: includes/indexnow.php:52
+msgid "search engines are blocked (Settings → Reading)"
+msgstr ""
+
+#. translators: %s: the reason.
+#: includes/indexnow.php:93
+#: includes/indexnow.php:118
+#, php-format
+msgid "skipped: %s"
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/indexnow.php:146
+#, php-format
+msgid "error: %s"
+msgstr ""
+
+#: includes/indexnow.php:151
+msgid "accepted"
+msgstr ""
+
+#: includes/indexnow.php:152
+msgid "accepted (key check pending)"
+msgstr ""
+
+#: includes/indexnow.php:153
+msgid "bad request"
+msgstr ""
+
+#: includes/indexnow.php:154
+msgid "key not valid"
+msgstr ""
+
+#: includes/indexnow.php:155
+msgid "URLs not valid for this host"
+msgstr ""
+
+#: includes/indexnow.php:156
+msgid "too many requests"
+msgstr ""
+
+#: includes/indexnow.php:158
+msgid "answer"
+msgstr ""
+
+#. translators: %d: number of links.
+#: includes/links.php:576
+#, php-format
+msgid "%d in-text link"
+msgid_plural "%d in-text links"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of listings.
+#: includes/links.php:580
+#, php-format
+msgid "%d listing or card"
+msgid_plural "%d listings and cards"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of archive pages.
+#: includes/links.php:584
+#, php-format
+msgid "%d archive page"
+msgid_plural "%d archive pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/links.php:587
+msgid "header or footer menu"
+msgstr ""
+
+#: includes/links.php:589
+msgid "no links"
+msgstr ""
+
+#: includes/redirects-admin.php:14
+msgid "301 Moved permanently"
+msgstr ""
+
+#: includes/redirects-admin.php:15
+msgid "302 Found (temporary)"
+msgstr ""
+
+#: includes/redirects-admin.php:16
+msgid "307 Temporary redirect"
+msgstr ""
+
+#: includes/redirects-admin.php:17
+msgid "410 Content deleted"
+msgstr ""
+
+#: includes/redirects-admin.php:18
+msgid "451 Unavailable for legal reasons"
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/redirects-admin.php:83
+#: includes/redirects-admin.php:132
+#, php-format
+msgid "Not saved: %s"
+msgstr ""
+
+#. translators: %s: the redirect, for example "/old/ → /new/".
+#: includes/redirects-admin.php:92
+#, php-format
+msgid "Redirect saved: %s."
+msgstr ""
+
+#. translators: %d: number of redirects.
+#: includes/redirects-admin.php:108
+#, php-format
+msgid "%d redirect deleted."
+msgid_plural "%d redirects deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/redirects-admin.php:116
+msgid "This suggestion does not exist any more."
+msgstr ""
+
+#. translators: %s: the redirect.
+#: includes/redirects-admin.php:136
+#, php-format
+msgid "Redirect active: %s."
+msgstr ""
+
+#: includes/redirects-admin.php:141
+msgid "Suggestion dismissed."
+msgstr ""
+
+#: includes/redirects-admin.php:145
+msgid "The 404 log is empty."
+msgstr ""
+
+#: includes/redirects-admin.php:154
+msgid "Removed from the 404 log."
+msgstr ""
+
+#. translators: 1: number added, 2: number updated, 3: number with errors.
+#: includes/redirects-admin.php:166
+#, php-format
+msgid "Import: %1$d added, %2$d updated, %3$d with errors."
+msgstr ""
+
+#: includes/redirects-admin.php:172
+msgid "Unknown action."
+msgstr ""
+
+#. translators: %d: number of redirects.
+#: includes/redirects-admin.php:237
+#, php-format
+msgid "Redirects (%d)"
+msgstr ""
+
+#. translators: %d: number of suggestions.
+#: includes/redirects-admin.php:239
+#, php-format
+msgid "Suggestions (%d)"
+msgstr ""
+
+#. translators: %d: number of addresses.
+#: includes/redirects-admin.php:241
+#, php-format
+msgid "404 log (%d)"
+msgstr ""
+
+#: includes/redirects-admin.php:242
+msgid "Import and export"
+msgstr ""
+
+#: includes/redirects-admin.php:246
+msgid "Redirect sections"
+msgstr ""
+
+#: includes/redirects-admin.php:260
+msgid "Export"
+msgstr ""
+
+#: includes/redirects-admin.php:260
+msgid "A CSV file with the columns: source, destination, code, type (plain or regex), query (ignore, pass or exact), note, status."
+msgstr ""
+
+#: includes/redirects-admin.php:261
+msgid "Download redirects.csv"
+msgstr ""
+
+#: includes/redirects-admin.php:262
+#: includes/redirects-admin.php:266
+msgid "Import"
+msgstr ""
+
+#: includes/redirects-admin.php:262
+msgid "Use the same columns. Only source and destination are necessary; the code is 301 when it is empty. A row with the source of an existing redirect updates it. Each row gets the same checks as the form (paths on this site, loops, regex safety)."
+msgstr ""
+
+#: includes/redirects-admin.php:264
+msgid "CSV file (1 MB or less)"
+msgstr ""
+
+#: includes/redirects-admin.php:265
+msgid "Or paste the CSV text"
+msgstr ""
+
+#: includes/redirects-admin.php:294
+msgid "Edit redirect"
+msgstr ""
+
+#: includes/redirects-admin.php:294
+msgid "Add a redirect"
+msgstr ""
+
+#: includes/redirects-admin.php:297
+msgid "Old URL (source)"
+msgstr ""
+
+#: includes/redirects-admin.php:298
+msgid "Regex (regular expression)"
+msgstr ""
+
+#. translators: %d: maximum number of characters.
+#: includes/redirects-admin.php:300
+msgid "A path on this site, for example /old-page/. Upper and lower case and the last \"/\" do not matter. To match a query string exactly, add it: /page/?id=4."
+msgstr ""
+
+#. translators: %d: maximum number of characters.
+#: includes/redirects-admin.php:300
+#, php-format
+msgid "Regex: the pattern must match the full path, for example /blog/(\\d+)/.*. At most %d characters, no \"~\". A regex redirect runs only for URLs that do not exist."
+msgstr ""
+
+#: includes/redirects-admin.php:301
+#: includes/redirects-admin.php:354
+#: includes/settings.php:437
+msgid "Type"
+msgstr ""
+
+#: includes/redirects-admin.php:305
+msgid "301 for a page that moved. 410 for a page that was deleted on purpose (no destination)."
+msgstr ""
+
+#: includes/redirects-admin.php:306
+msgid "New URL (destination)"
+msgstr ""
+
+#: includes/redirects-admin.php:307
+msgid "A path on this site, for example /new-page/. With a regex, $1 to $9 insert the groups. A full URL on another site works only for a host on the allowlist (SEO → Settings → Advanced)."
+msgstr ""
+
+#: includes/redirects-admin.php:308
+msgid "Query string"
+msgstr ""
+
+#: includes/redirects-admin.php:310
+msgid "Ignore it (do not send it on)"
+msgstr ""
+
+#: includes/redirects-admin.php:311
+msgid "Send it on to the destination"
+msgstr ""
+
+#: includes/redirects-admin.php:316
+#: includes/redirects-admin.php:354
+#: assets/js/classic.js:23
+#: assets/js/editor.js:41
+msgid "Note"
+msgstr ""
+
+#: includes/redirects-admin.php:318
+msgid "Active"
+msgstr ""
+
+#: includes/redirects-admin.php:318
+#: includes/redirects-admin.php:359
+msgid "Off"
+msgstr ""
+
+#: includes/redirects-admin.php:321
+msgid "Save redirect"
+msgstr ""
+
+#: includes/redirects-admin.php:321
+msgid "Add redirect"
+msgstr ""
+
+#: includes/redirects-admin.php:347
+#: includes/redirects-admin.php:354
+msgid "All redirects"
+msgstr ""
+
+#: includes/redirects-admin.php:348
+msgid "Search redirects"
+msgstr ""
+
+#: includes/redirects-admin.php:348
+msgid "Search"
+msgstr ""
+
+#: includes/redirects-admin.php:350
+msgid "No redirect matches the search."
+msgstr ""
+
+#: includes/redirects-admin.php:350
+msgid "No redirects yet."
+msgstr ""
+
+#: includes/redirects-admin.php:354
+msgid "Select"
+msgstr ""
+
+#: includes/redirects-admin.php:354
+msgid "Old URL"
+msgstr ""
+
+#: includes/redirects-admin.php:354
+msgid "New URL"
+msgstr ""
+
+#: includes/redirects-admin.php:354
+#: includes/redirects-admin.php:431
+msgid "Hits"
+msgstr ""
+
+#: includes/redirects-admin.php:354
+msgid "Last hit"
+msgstr ""
+
+#: includes/redirects-admin.php:354
+#: includes/redirects-admin.php:395
+#: includes/redirects-admin.php:431
+msgid "Actions"
+msgstr ""
+
+#. translators: %s: source URL of a redirect.
+#: includes/redirects-admin.php:358
+#, php-format
+msgid "Select %s"
+msgstr ""
+
+#: includes/redirects-admin.php:359
+msgid "Regex"
+msgstr ""
+
+#. translators: %s: source URL of a redirect.
+#: includes/redirects-admin.php:362
+msgid "Edit"
+msgstr ""
+
+#: includes/redirects-admin.php:365
+msgid "Delete the selected redirects"
+msgstr ""
+
+#. translators: 1: page number, 2: number of pages.
+#: includes/redirects-admin.php:369
+#: includes/settings.php:654
+#, php-format
+msgid "Page %1$d of %2$d:"
+msgstr ""
+
+#: includes/redirects-admin.php:390
+msgid "When a published item goes to the trash, its URL gets a suggestion here. Confirm a 410 (the item is gone on purpose), redirect it to a similar item, or dismiss the suggestion (the URL then shows \"not found\", 404). When you restore the item, its suggestion goes away."
+msgstr ""
+
+#: includes/redirects-admin.php:392
+msgid "No suggestions."
+msgstr ""
+
+#: includes/redirects-admin.php:395
+msgid "URL"
+msgstr ""
+
+#: includes/redirects-admin.php:395
+msgid "Reason"
+msgstr ""
+
+#: includes/redirects-admin.php:395
+msgid "Date"
+msgstr ""
+
+#: includes/redirects-admin.php:399
+msgid "Confirm 410"
+msgstr ""
+
+#: includes/redirects-admin.php:401
+msgid "Redirect to"
+msgstr ""
+
+#: includes/redirects-admin.php:401
+msgid "Redirect (301)"
+msgstr ""
+
+#: includes/redirects-admin.php:403
+msgid "Dismiss"
+msgstr ""
+
+#. translators: 1: maximum number of paths, 2: maximum number of new entries in one minute.
+#: includes/redirects-admin.php:416
+#, php-format
+msgid "URLs that visitors or crawlers asked for and that do not exist (the last %1$d). The log keeps only the path: no query string, no IP address and no browser data. It records at most %2$d new entries in one minute."
+msgstr ""
+
+#: includes/redirects-admin.php:418
+msgid "The log is off (SEO → Settings → Advanced)."
+msgstr ""
+
+#: includes/redirects-admin.php:422
+msgid "The log is empty."
+msgstr ""
+
+#: includes/redirects-admin.php:431
+msgid "Path"
+msgstr ""
+
+#: includes/redirects-admin.php:431
+msgid "First"
+msgstr ""
+
+#: includes/redirects-admin.php:431
+msgid "Last"
+msgstr ""
+
+#: includes/redirects-admin.php:441
+msgid "Create redirect"
+msgstr ""
+
+#: includes/redirects-admin.php:443
+#: assets/js/editor.js:396
+msgid "Remove"
+msgstr ""
+
+#: includes/redirects-admin.php:447
+msgid "Clear the log"
+msgstr ""
+
+#: includes/redirects.php:42
+msgid "Another change to the redirects is in progress. Try again."
+msgstr ""
+
+#: includes/redirects.php:107
+msgid "The source must be a path on this site, for example /old-page/."
+msgstr ""
+
+#: includes/redirects.php:117
+msgid "The source must be a path that starts with one \"/\", without spaces or backslashes."
+msgstr ""
+
+#: includes/redirects.php:120
+msgid "The home page cannot be the source of a redirect."
+msgstr ""
+
+#: includes/redirects.php:135
+msgid "Enter a destination, or use the type 410."
+msgstr ""
+
+#: includes/redirects.php:138
+msgid "The destination cannot have spaces, backslashes or control characters."
+msgstr ""
+
+#: includes/redirects.php:145
+msgid "The destination URL is not valid."
+msgstr ""
+
+#: includes/redirects.php:150
+msgid "Redirects can only go to a path on this site (for example /about/). An administrator can allow another host in SEO → Settings → Advanced."
+msgstr ""
+
+#: includes/redirects.php:152
+msgid "A destination on another host cannot use $1 … $9."
+msgstr ""
+
+#: includes/redirects.php:158
+msgid "The destination must start with one \"/\" (a path on this site) or with https:// (an allowed host)."
+msgstr ""
+
+#: includes/redirects.php:161
+msgid "$1 … $9 work only with a regex source."
+msgstr ""
+
+#. translators: %d: maximum number of characters.
+#: includes/redirects.php:179
+#, php-format
+msgid "A regex source must have 1 to %d characters."
+msgstr ""
+
+#: includes/redirects.php:182
+msgid "A regex source cannot contain \"~\" or control characters."
+msgstr ""
+
+#: includes/redirects.php:185
+msgid "Recursion, callouts and branch resets are not allowed in a regex source."
+msgstr ""
+
+#: includes/redirects.php:189
+msgid "The regex has a repeated group that contains a repeat, for example (a+)+. Such a pattern can be very slow. Write it without the outer repeat."
+msgstr ""
+
+#: includes/redirects.php:194
+msgid "The regex is not valid."
+msgstr ""
+
+#: includes/redirects.php:206
+msgid "The regex is too slow on long URLs (catastrophic backtracking). Make it simpler."
+msgstr ""
+
+#: includes/redirects.php:245
+msgid "Unknown redirect type."
+msgstr ""
+
+#: includes/redirects.php:274
+msgid "This redirect does not exist any more."
+msgstr ""
+
+#. translators: %s: the source of a redirect.
+#: includes/redirects.php:280
+#, php-format
+msgid "A redirect with this source already exists (%s). Edit that one."
+msgstr ""
+
+#. translators: %d: maximum number of redirects.
+#: includes/redirects.php:284
+#, php-format
+msgid "The maximum of %d redirects is reached."
+msgstr ""
+
+#. translators: %d: maximum number of regex redirects.
+#: includes/redirects.php:287
+#, php-format
+msgid "The maximum of %d regex redirects is reached."
+msgstr ""
+
+#: includes/redirects.php:342
+msgid "Loop: the destination matches the regex source itself."
+msgstr ""
+
+#: includes/redirects.php:349
+msgid "Loop: the destination is the same as the source."
+msgstr ""
+
+#. translators: %s: a list of URLs with arrows.
+#: includes/redirects.php:360
+#, php-format
+msgid "Loop: %s."
+msgstr ""
+
+#. translators: %s: a list of URLs with arrows.
+#: includes/redirects.php:366
+#, php-format
+msgid "Chain: %s. Point the redirect to the last URL to save a step."
+msgstr ""
+
+#. translators: 1: source URL of another redirect, 2: source URL of this redirect.
+#: includes/redirects.php:370
+#, php-format
+msgid "Chain: %1$s already redirects to %2$s. That redirect now has two steps."
+msgstr ""
+
+#. translators: %d: post ID.
+#: includes/redirects.php:601
+#, php-format
+msgid "The URL changed (item #%d)."
+msgstr ""
+
+#. translators: %s: title of an item.
+#: includes/redirects.php:621
+#, php-format
+msgid "\"%s\" went to the trash."
+msgstr ""
+
+#: includes/redirects.php:656
+msgid "The file is larger than 1 MB."
+msgstr ""
+
+#. translators: %d: number of rows.
+#: includes/redirects.php:672
+#, php-format
+msgid "Stopped after %d rows."
+msgstr ""
+
+#. translators: 1: line number, 2: error message.
+#: includes/redirects.php:694
+#, php-format
+msgid "Line %1$d: %2$s"
+msgstr ""
+
+#: includes/settings.php:20
+msgid "General"
+msgstr ""
+
+#: includes/settings.php:21
+msgid "Social and schema"
+msgstr ""
+
+#: includes/settings.php:22
+msgid "Site connections"
+msgstr ""
+
+#: includes/settings.php:58
+msgid "Blog home (when the front page shows the latest posts)"
+msgstr ""
+
+#: includes/settings.php:59
+msgid "Author archives"
+msgstr ""
+
+#: includes/settings.php:60
+msgid "Content type archives"
+msgstr ""
+
+#: includes/settings.php:61
+msgid "Date archives"
+msgstr ""
+
+#: includes/settings.php:62
+#: includes/settings.php:372
+msgid "Search results"
+msgstr ""
+
+#: includes/settings.php:63
+msgid "Page not found (404)"
+msgstr ""
+
+#: includes/settings.php:149
+msgid "Settings saved."
+msgstr ""
+
+#: includes/settings.php:151
+msgid "Some host names were not valid and were not saved. Write one host name on each line, for example shop.example.com."
+msgstr ""
+
+#: includes/settings.php:154
+msgid "Select a type of organisation. Without a type, no organisation schema is printed."
+msgstr ""
+
+#: includes/settings.php:165
+#: includes/settings.php:171
+msgid "Test run: nothing was saved."
+msgstr ""
+
+#: includes/settings.php:165
+msgid "Import from Yoast SEO done. The Yoast SEO data was not changed."
+msgstr ""
+
+#. translators: 1: number of values, 2: number of options.
+#: includes/settings.php:170
+#, php-format
+msgid "Post and term values: %1$d copied. Options: %2$d copied."
+msgstr ""
+
+#: includes/settings.php:171
+msgid "Import from the oryx-core module done. The old data was not changed."
+msgstr ""
+
+#: includes/settings.php:176
+msgid "The text is not an export of these settings. Nothing changed."
+msgstr ""
+
+#: includes/settings.php:179
+msgid "Settings imported. Unknown or invalid values were ignored."
+msgstr ""
+
+#. translators: %d: number of items.
+#: includes/settings.php:185
+#, php-format
+msgid "%d item saved."
+msgid_plural "%d items saved."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of items.
+#: includes/settings.php:188
+#, php-format
+msgid "%d item skipped (no permission)."
+msgid_plural "%d items skipped (no permission)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/settings.php:332
+msgid "Settings sections"
+msgstr ""
+
+#: includes/settings.php:349
+msgid "Title separator"
+msgstr ""
+
+#: includes/settings.php:353
+msgid "The variable %%sep%% in the templates below."
+msgstr ""
+
+#: includes/settings.php:355
+msgid "Content with SEO fields"
+msgstr ""
+
+#: includes/settings.php:355
+msgid "OryxSEO adds the SEO panel, the score columns and the head tags to the content types and taxonomies that you select here. A content type that is not selected gets the default head tags of WordPress only."
+msgstr ""
+
+#: includes/settings.php:356
+#: includes/settings.php:615
+msgid "Content types"
+msgstr ""
+
+#: includes/settings.php:361
+msgid "Taxonomies"
+msgstr ""
+
+#: includes/settings.php:368
+msgid "Titles and descriptions"
+msgstr ""
+
+#: includes/settings.php:368
+msgid "These templates apply when an item has no SEO title or meta description of its own. Variables:"
+msgstr ""
+
+#: includes/settings.php:372
+msgid "Title templates"
+msgstr ""
+
+#: includes/settings.php:372
+msgid "SEO title template"
+msgstr ""
+
+#: includes/settings.php:372
+msgid "Meta description template"
+msgstr ""
+
+#: includes/settings.php:372
+msgid "Article schema"
+msgstr ""
+
+#. translators: %s: name of a content type.
+#: includes/settings.php:383
+#, php-format
+msgid "Meta description template: %s"
+msgstr ""
+
+#: includes/settings.php:385
+msgid "Hidden (always)"
+msgstr ""
+
+#. translators: %s: name of a content type.
+#: includes/settings.php:388
+msgid "Hide (noindex)"
+msgstr ""
+
+#: includes/settings.php:390
+msgid "Include"
+msgstr ""
+
+#. translators: %s: name of a content type.
+#: includes/settings.php:397
+#, php-format
+msgid "Article schema: %s"
+msgstr ""
+
+#. translators: %s: name of a content type.
+#: includes/settings.php:397
+msgid "None"
+msgstr ""
+
+#: includes/settings.php:407
+msgid "An item can change \"Show in search results\" in the Advanced part of its SEO panel. Hidden content types are never in the sitemap."
+msgstr ""
+
+#: includes/settings.php:408
+#: includes/settings.php:461
+#: includes/settings.php:476
+#: includes/settings.php:545
+msgid "Save the settings"
+msgstr ""
+
+#: includes/settings.php:420
+msgid "Social media"
+msgstr ""
+
+#: includes/settings.php:421
+msgid "Open Graph (Facebook, LinkedIn)"
+msgstr ""
+
+#: includes/settings.php:422
+msgid "Add the Open Graph tags"
+msgstr ""
+
+#: includes/settings.php:423
+msgid "X (Twitter) card"
+msgstr ""
+
+#: includes/settings.php:424
+msgid "Add the X card tags"
+msgstr ""
+
+#: includes/settings.php:426
+msgid "Default share image"
+msgstr ""
+
+#: includes/settings.php:426
+#: includes/settings.php:445
+#: assets/js/editor.js:511
+msgid "Select image"
+msgstr ""
+
+#: includes/settings.php:426
+msgid "The media ID of an image of 1200 × 630 pixels or larger. For items without their own image."
+msgstr ""
+
+#: includes/settings.php:431
+msgid "Facebook page URL"
+msgstr ""
+
+#: includes/settings.php:432
+msgid "X user name"
+msgstr ""
+
+#: includes/settings.php:432
+msgid "Without @. Empty: no twitter:site tag."
+msgstr ""
+
+#: includes/settings.php:433
+msgid "Other profiles"
+msgstr ""
+
+#: includes/settings.php:433
+msgid "One URL on each line (Instagram, LinkedIn, YouTube and others). The schema lists them as \"sameAs\"."
+msgstr ""
+
+#: includes/settings.php:436
+msgid "Organisation or local business (schema)"
+msgstr ""
+
+#: includes/settings.php:436
+msgid "Search engines use these data for the knowledge panel and for local results. Leave the type empty when the site is not for an organisation: then OryxSEO prints no organisation schema."
+msgstr ""
+
+#: includes/settings.php:437
+msgid "None (no organisation schema)"
+msgstr ""
+
+#: includes/settings.php:442
+msgid "Name"
+msgstr ""
+
+#: includes/settings.php:443
+msgid "Other name"
+msgstr ""
+
+#: includes/settings.php:444
+msgid "Short description"
+msgstr ""
+
+#: includes/settings.php:445
+msgid "Logo"
+msgstr ""
+
+#: includes/settings.php:445
+msgid "The media ID of a square image, 112 pixels or larger. Empty: the site icon."
+msgstr ""
+
+#: includes/settings.php:450
+msgid "Email address"
+msgstr ""
+
+#: includes/settings.php:451
+msgid "Telephone"
+msgstr ""
+
+#: includes/settings.php:451
+msgid "With the country code, for example +44 20 7946 0000."
+msgstr ""
+
+#: includes/settings.php:452
+msgid "Street address"
+msgstr ""
+
+#: includes/settings.php:453
+msgid "City"
+msgstr ""
+
+#: includes/settings.php:454
+msgid "Region or state"
+msgstr ""
+
+#: includes/settings.php:455
+msgid "Postal code"
+msgstr ""
+
+#: includes/settings.php:456
+msgid "Country code"
+msgstr ""
+
+#: includes/settings.php:456
+msgid "Two letters (ISO 3166-1), for example GB, US or AE."
+msgstr ""
+
+#: includes/settings.php:457
+msgid "Opening hours"
+msgstr ""
+
+#: includes/settings.php:457
+msgid "Local businesses only. One line for each group of days, for example \"Mo-Fr 09:00-17:00\" or \"Sa 10:00-14:00\". Day codes: Mo Tu We Th Fr Sa Su."
+msgstr ""
+
+#: includes/settings.php:458
+msgid "Price range"
+msgstr ""
+
+#: includes/settings.php:458
+msgid "Local businesses only, for example \"$$\"."
+msgstr ""
+
+#: includes/settings.php:459
+msgid "Other name of the website"
+msgstr ""
+
+#: includes/settings.php:472
+msgid "Paste the verification code, or the full meta tag: OryxSEO takes the code from it. The tags show on the home page only."
+msgstr ""
+
+#: includes/settings.php:487
+msgid "XML sitemap"
+msgstr ""
+
+#: includes/settings.php:488
+msgid "Serve /sitemap.xml (the sitemap of WordPress is then off)"
+msgstr ""
+
+#: includes/settings.php:490
+msgid "Add the images of each item"
+msgstr ""
+
+#: includes/settings.php:491
+msgid "Address:"
+msgstr ""
+
+#: includes/settings.php:491
+msgid "robots.txt lists it."
+msgstr ""
+
+#: includes/settings.php:496
+msgid "Tell IndexNow search engines (Bing, Yandex, Seznam, Naver and others) about new, changed and removed items"
+msgstr ""
+
+#: includes/settings.php:497
+msgid "Off by default. When it is on, OryxSEO sends the URLs of published, changed and removed items, the host name of the site and a key to api.indexnow.org, 30 seconds after the change. It sends nothing else. The key file shows at the address below."
+msgstr ""
+
+#: includes/settings.php:499
+msgid "Key file:"
+msgstr ""
+
+#. translators: %s: the reason.
+#: includes/settings.php:499
+#, php-format
+msgid "This site does not send: %s."
+msgstr ""
+
+#. translators: %s: the reason.
+#: includes/settings.php:499
+msgid "This site sends."
+msgstr ""
+
+#: includes/settings.php:503
+msgid "Last events"
+msgstr ""
+
+#: includes/settings.php:505
+msgid "None yet."
+msgstr ""
+
+#: includes/settings.php:507
+msgid "Time"
+msgstr ""
+
+#: includes/settings.php:507
+msgid "URLs"
+msgstr ""
+
+#: includes/settings.php:507
+msgid "First URL"
+msgstr ""
+
+#: includes/settings.php:507
+msgid "Result"
+msgstr ""
+
+#: includes/settings.php:516
+msgid "Automatic"
+msgstr ""
+
+#: includes/settings.php:517
+msgid "Add a 301 redirect when the URL of a published item changes"
+msgstr ""
+
+#: includes/settings.php:519
+msgid "Suggest a 410 when a published item goes to the trash"
+msgstr ""
+
+#: includes/settings.php:521
+msgid "Keep a log of 404 errors (paths only)"
+msgstr ""
+
+#: includes/settings.php:522
+msgid "Other hosts allowed as destination"
+msgstr ""
+
+#: includes/settings.php:522
+msgid "One host name on each line, for example shop.example.com. Without a host here, redirects can only go to paths on this site."
+msgstr ""
+
+#: includes/settings.php:524
+msgid "Breadcrumbs and attachment pages"
+msgstr ""
+
+#: includes/settings.php:525
+msgid "Breadcrumbs text for the home page"
+msgstr ""
+
+#: includes/settings.php:526
+msgid "Breadcrumbs separator"
+msgstr ""
+
+#: includes/settings.php:530
+msgid "Show the breadcrumbs with the block \"Breadcrumbs (OryxSEO)\", the shortcode [oryxseo_breadcrumbs] or the PHP function oryxseo_breadcrumbs_html()."
+msgstr ""
+
+#: includes/settings.php:531
+msgid "Attachment pages"
+msgstr ""
+
+#: includes/settings.php:533
+msgid "Redirect to the file"
+msgstr ""
+
+#: includes/settings.php:534
+msgid "Redirect to the item that uses it (else the file)"
+msgstr ""
+
+#: includes/settings.php:535
+msgid "Show the attachment page"
+msgstr ""
+
+#: includes/settings.php:542
+msgid "Uninstall"
+msgstr ""
+
+#: includes/settings.php:542
+msgid "Data"
+msgstr ""
+
+#: includes/settings.php:543
+msgid "Delete all data on uninstall"
+msgstr ""
+
+#: includes/settings.php:544
+msgid "Off: when you delete the plugin, OryxSEO deletes its settings, redirects, logs and capabilities, but keeps the SEO fields of your content (titles, descriptions, keyphrases). On: it also deletes these SEO fields. Deactivation never deletes data."
+msgstr ""
+
+#: includes/settings.php:556
+#: includes/settings.php:568
+msgid "Import from Yoast SEO"
+msgstr ""
+
+#: includes/settings.php:556
+msgid "Copies the Yoast SEO titles, descriptions, focus keyphrases, social texts and images, robots settings, canonical URLs, breadcrumbs titles, cornerstone marks, scores, term SEO and the Yoast SEO settings (title templates, separator, social profiles, organisation, verification codes) into OryxSEO. The Yoast SEO data stays as it is. You can run it again: values that are already the same are not copied again."
+msgstr ""
+
+#. translators: %s: date and time.
+#: includes/settings.php:559
+#, php-format
+msgid "Last run: %s."
+msgstr ""
+
+#: includes/settings.php:564
+#: includes/settings.php:575
+msgid "Test run (count only, save nothing)"
+msgstr ""
+
+#: includes/settings.php:566
+msgid "Yoast SEO values replace values that are already different in OryxSEO (and the settings are copied again)"
+msgstr ""
+
+#: includes/settings.php:572
+#: includes/settings.php:577
+msgid "Import from the oryx-core module"
+msgstr ""
+
+#: includes/settings.php:572
+msgid "This site has SEO data from the oryx-core module, the SEO module that OryxSEO was made from. The import copies it to the OryxSEO fields and settings. Values that OryxSEO already has stay. The old data stays as it is."
+msgstr ""
+
+#: includes/settings.php:581
+msgid "Export the settings"
+msgstr ""
+
+#: includes/settings.php:581
+msgid "A JSON file with all OryxSEO settings. The redirects are not in it: use SEO → Redirects → Import and export."
+msgstr ""
+
+#: includes/settings.php:582
+msgid "Download the settings"
+msgstr ""
+
+#: includes/settings.php:583
+#: includes/settings.php:586
+msgid "Import the settings"
+msgstr ""
+
+#: includes/settings.php:585
+msgid "Paste the content of an exported file"
+msgstr ""
+
+#: includes/settings.php:598
+msgid "No content type has SEO fields."
+msgstr ""
+
+#: includes/settings.php:614
+msgid "Edit the SEO titles and meta descriptions of many items. An empty SEO title uses the template of the content type. Select \"Save\" in a row to save only that row, or \"Save all rows\" at the end."
+msgstr ""
+
+#: includes/settings.php:628
+#: includes/settings.php:650
+msgid "Save all rows"
+msgstr ""
+
+#. translators: %s: title of an item.
+#: includes/settings.php:629
+#: includes/settings.php:644
+msgid "Save"
+msgstr ""
+
+#. translators: %s: title of an item.
+#: includes/settings.php:638
+#, php-format
+msgid "SEO title: %s"
+msgstr ""
+
+#. translators: %s: title of an item.
+#: includes/settings.php:640
+#, php-format
+msgid "Meta description: %s"
+msgstr ""
+
+#: includes/settings.php:647
+msgid "No items."
+msgstr ""
+
+#: assets/js/analysis.js:1265
+msgid "Keyphrase length"
+msgstr ""
+
+#: assets/js/analysis.js:1268
+msgid "Set a keyphrase in order to calculate your score."
+msgstr ""
+
+#: assets/js/analysis.js:1269
+msgid "No focus keyphrase was set for this page. Set a focus keyphrase in order to calculate your SEO score."
+msgstr ""
+
+#: assets/js/analysis.js:1272
+#: assets/js/analysis.js:1704
+#: assets/js/analysis.js:1743
+#: assets/js/analysis.js:1757
+msgid "Good job!"
+msgstr ""
+
+#. translators: %d: number of words.
+#: assets/js/analysis.js:1277
+#, js-format
+msgid "The keyphrase contains %d words. That's more than the recommended maximum of 4 words. Make it shorter!"
+msgstr ""
+
+#. translators: %d: number of words.
+#: assets/js/analysis.js:1278
+#, js-format
+msgid "The keyphrase contains %d content words. That's more than the recommended maximum of 4 content words. Make it shorter!"
+msgstr ""
+
+#. translators: %d: number of words.
+#: assets/js/analysis.js:1281
+#, js-format
+msgid "The keyphrase contains %d words. That's way more than the recommended maximum of 4 words. Make it shorter!"
+msgstr ""
+
+#. translators: %d: number of words.
+#: assets/js/analysis.js:1282
+#, js-format
+msgid "The keyphrase contains %d content words. That's way more than the recommended maximum of 4 content words. Make it shorter!"
+msgstr ""
+
+#: assets/js/analysis.js:1290
+msgid "Function words in keyphrase"
+msgstr ""
+
+#. translators: %s: the keyphrase.
+#: assets/js/analysis.js:1290
+#, js-format
+msgid "Your keyphrase \"%s\" contains function words only. Use words that describe the topic."
+msgstr ""
+
+#: assets/js/analysis.js:1304
+#: assets/js/analysis.js:1682
+msgid "Keyphrase in introduction"
+msgstr ""
+
+#: assets/js/analysis.js:1308
+#: assets/js/analysis.js:1697
+#: assets/js/analysis.js:1982
+#: assets/js/analysis.js:1984
+msgid "Well done!"
+msgstr ""
+
+#: assets/js/analysis.js:1311
+msgid "Your keyphrase or its synonyms appear in the first paragraph of the copy, but not within one sentence. Fix that!"
+msgstr ""
+
+#: assets/js/analysis.js:1314
+msgid "Your keyphrase or its synonyms do not appear in the first paragraph. Make sure the topic is clear immediately."
+msgstr ""
+
+#: assets/js/analysis.js:1337
+#: assets/js/analysis.js:1684
+msgid "Keyphrase density"
+msgstr ""
+
+#: assets/js/analysis.js:1340
+#: assets/js/analysis.js:1684
+msgid "Please add both a keyphrase and some text containing the keyphrase."
+msgstr ""
+
+#: assets/js/analysis.js:1372
+msgid "This is great!"
+msgstr ""
+
+#: assets/js/analysis.js:1384
+#: assets/js/analysis.js:1685
+msgid "Keyphrase in meta description"
+msgstr ""
+
+#: assets/js/analysis.js:1386
+#: assets/js/analysis.js:1685
+msgid "Please add both a keyphrase and a meta description containing the keyphrase."
+msgstr ""
+
+#: assets/js/analysis.js:1409
+msgid "The meta description has been specified, but it does not contain the keyphrase. Fix that!"
+msgstr ""
+
+#. translators: %d: number of times.
+#: assets/js/analysis.js:1412
+#, js-format
+msgid "The meta description contains the keyphrase %d times, which is over the advised maximum of 2 times. Limit that!"
+msgstr ""
+
+#: assets/js/analysis.js:1414
+msgid "Keyphrase or synonym appear in the meta description. Well done!"
+msgstr ""
+
+#: assets/js/analysis.js:1418
+msgid "Keyphrase in subheading"
+msgstr ""
+
+#: assets/js/analysis.js:1420
+msgid "Please add both a keyphrase and some text to receive relevant feedback."
+msgstr ""
+
+#: assets/js/analysis.js:1426
+msgid "You are not using any higher-level subheadings containing the keyphrase or its synonyms. Fix that!"
+msgstr ""
+
+#: assets/js/analysis.js:1427
+msgid "You are not using any higher-level subheadings containing the keyphrase or its synonyms, but your text is short enough and probably doesn't need them."
+msgstr ""
+
+#: assets/js/analysis.js:1451
+#: assets/js/analysis.js:1460
+msgid "Use more keyphrases or synonyms in your higher-level subheadings!"
+msgstr ""
+
+#: assets/js/analysis.js:1454
+msgid "More than 75% of your higher-level subheadings reflect the topic of your copy. That's too much. Don't over-optimize!"
+msgstr ""
+
+#: assets/js/analysis.js:1457
+msgid "Your higher-level subheading reflects the topic of your copy. Good job!"
+msgstr ""
+
+#. translators: %d: number of subheadings.
+#: assets/js/analysis.js:1458
+#, js-format
+msgid "%d of your higher-level subheadings reflect the topic of your copy. Good job!"
+msgstr ""
+
+#: assets/js/analysis.js:1464
+#: assets/js/analysis.js:1701
+msgid "Competing links"
+msgstr ""
+
+#: assets/js/analysis.js:1487
+#: assets/js/analysis.js:1701
+msgid "There are no links which use your keyphrase or synonym as their anchor text. Nice!"
+msgstr ""
+
+#: assets/js/analysis.js:1492
+#: assets/js/analysis.js:1745
+msgid "Keyphrase in SEO title"
+msgstr ""
+
+#: assets/js/analysis.js:1495
+#: assets/js/analysis.js:1745
+msgid "Please add both a keyphrase and an SEO title beginning with the keyphrase."
+msgstr ""
+
+#: assets/js/analysis.js:1505
+msgid "The exact match of the focus keyphrase appears at the beginning of the SEO title. Good job!"
+msgstr ""
+
+#: assets/js/analysis.js:1506
+msgid "The exact match of the focus keyphrase appears in the SEO title, but not at the beginning. Move it to the beginning for the best results."
+msgstr ""
+
+#: assets/js/analysis.js:1509
+#: assets/js/analysis.js:1512
+msgid "Does not contain the exact match. Try to write the exact match of your keyphrase in the SEO title and put it at the beginning of the title."
+msgstr ""
+
+#. translators: %s: the keyphrase.
+#: assets/js/analysis.js:1514
+#, js-format
+msgid "Not all the words from your keyphrase \"%s\" appear in the SEO title. For the best SEO results write the exact match of your keyphrase in the SEO title, and put the keyphrase at the beginning of the title."
+msgstr ""
+
+#: assets/js/analysis.js:1518
+#: assets/js/analysis.js:1761
+msgid "Keyphrase in slug"
+msgstr ""
+
+#: assets/js/analysis.js:1520
+#: assets/js/analysis.js:1761
+msgid "Please add both a keyphrase and a slug containing the keyphrase."
+msgstr ""
+
+#: assets/js/analysis.js:1525
+msgid "Great work!"
+msgstr ""
+
+#: assets/js/analysis.js:1525
+msgid "More than half of your keyphrase appears in the slug. That's great!"
+msgstr ""
+
+#: assets/js/analysis.js:1527
+msgid "(Part of) your keyphrase does not appear in the slug. Change that!"
+msgstr ""
+
+#: assets/js/analysis.js:1548
+msgid "Alt text length"
+msgstr ""
+
+#: assets/js/analysis.js:1557
+msgid "Duplicate alt text"
+msgstr ""
+
+#. translators: %d: number of images.
+#: assets/js/analysis.js:1557
+#, js-format
+msgid "%d of your images don't have unique alt text. Give each image its own alt text."
+msgstr ""
+
+#: assets/js/analysis.js:1561
+msgid "Redundant phrase in alt text"
+msgstr ""
+
+#: assets/js/analysis.js:1574
+msgid "Non-descriptive alt text"
+msgstr ""
+
+#: assets/js/analysis.js:1636
+msgid "Keyphrase stuffing in alt text"
+msgstr ""
+
+#: assets/js/analysis.js:1682
+msgid "Please add both a keyphrase and an introduction containing the keyphrase."
+msgstr ""
+
+#: assets/js/analysis.js:1689
+msgid "Meta description length"
+msgstr ""
+
+#: assets/js/analysis.js:1691
+msgid "No meta description has been specified. Search engines will display copy from the page instead. Make sure to write one!"
+msgstr ""
+
+#: assets/js/analysis.js:1693
+msgid "The meta description is too short (under 120 characters). Up to 156 characters are available. Use the space!"
+msgstr ""
+
+#: assets/js/analysis.js:1695
+msgid "The meta description is over 156 characters. To ensure the entire description will be visible, you should reduce its length!"
+msgstr ""
+
+#: assets/js/analysis.js:1704
+msgid "Images"
+msgstr ""
+
+#: assets/js/analysis.js:1704
+msgid "No images appear on this page. Add some!"
+msgstr ""
+
+#: assets/js/analysis.js:1709
+msgid "Text length"
+msgstr ""
+
+#. translators: %d: number of words.
+#: assets/js/analysis.js:1712
+#, js-format
+msgid "The text contains %d words. Good job!"
+msgstr ""
+
+#. translators: %d: number of words.
+#: assets/js/analysis.js:1715
+#, js-format
+msgid "The text contains %d words. This is below the recommended minimum of 900 words. Add more content."
+msgstr ""
+
+#. translators: %d: number of words.
+#: assets/js/analysis.js:1718
+#, js-format
+msgid "The text contains %d words. This is slightly below the recommended minimum of 300 words. Add a bit more copy."
+msgstr ""
+
+#. translators: %d: number of words.
+#: assets/js/analysis.js:1720
+#, js-format
+msgid "The text contains %d words. This is below the recommended minimum of 300 words. Add more content."
+msgstr ""
+
+#: assets/js/analysis.js:1742
+msgid "No outbound links appear in this page. Add some!"
+msgstr ""
+
+#: assets/js/analysis.js:1743
+msgid "All outbound links on this page are nofollowed. Add some normal links."
+msgstr ""
+
+#: assets/js/analysis.js:1743
+msgid "There are both nofollowed and normal outbound links on this page. Good job!"
+msgstr ""
+
+#: assets/js/analysis.js:1746
+msgid "Internal links"
+msgstr ""
+
+#: assets/js/analysis.js:1746
+msgid "No internal links appear in this page, make sure to add some!"
+msgstr ""
+
+#: assets/js/analysis.js:1747
+msgid "The internal links in this page are all nofollowed. Add some good internal links."
+msgstr ""
+
+#: assets/js/analysis.js:1747
+msgid "There are both nofollowed and normal internal links on this page. Good job!"
+msgstr ""
+
+#: assets/js/analysis.js:1747
+msgid "You have enough internal links. Good job!"
+msgstr ""
+
+#: assets/js/analysis.js:1753
+#: assets/js/analysis.js:1755
+#: assets/js/analysis.js:1757
+msgid "SEO title width"
+msgstr ""
+
+#: assets/js/analysis.js:1753
+msgid "Please create an SEO title."
+msgstr ""
+
+#: assets/js/analysis.js:1755
+msgid "The SEO title is wider than the viewable limit. Try to make it shorter."
+msgstr ""
+
+#: assets/js/analysis.js:1769
+#: assets/js/analysis.js:1770
+msgid "Single title"
+msgstr ""
+
+#: assets/js/analysis.js:1769
+msgid "H1s should only be used as your main title. Find all H1s in your copy that aren't your main title and change them to a lower heading level!"
+msgstr ""
+
+#: assets/js/analysis.js:1770
+msgid "You don't have multiple H1 headings, well done!"
+msgstr ""
+
+#: assets/js/analysis.js:1774
+#: assets/js/analysis.js:1775
+msgid "Previously used keyphrase"
+msgstr ""
+
+#: assets/js/analysis.js:1774
+msgid "You've not used this keyphrase before, very good."
+msgstr ""
+
+#: assets/js/analysis.js:1924
+msgid "Subheading distribution"
+msgstr ""
+
+#: assets/js/analysis.js:1927
+msgid "You are not using any subheadings, although your text is rather long. Try and add some subheadings."
+msgstr ""
+
+#: assets/js/analysis.js:1950
+#: assets/js/analysis.js:1956
+msgid "Great job!"
+msgstr ""
+
+#. translators: %d: number of words.
+#: assets/js/analysis.js:1952
+#, js-format
+msgid "The beginning of your text is longer than %d words and is not separated by any subheadings. Add subheadings to improve readability."
+msgstr ""
+
+#: assets/js/analysis.js:1956
+msgid "You are not using any subheadings, but your text is short enough and probably doesn't need them."
+msgstr ""
+
+#: assets/js/analysis.js:1965
+#: assets/js/analysis.js:1966
+msgid "Paragraph length"
+msgstr ""
+
+#: assets/js/analysis.js:1965
+msgid "There are no paragraphs that are too long. Great job!"
+msgstr ""
+
+#: assets/js/analysis.js:1973
+#: assets/js/analysis.js:1974
+msgid "Sentence length"
+msgstr ""
+
+#: assets/js/analysis.js:1973
+msgid "Great!"
+msgstr ""
+
+#. translators: 1: percentage, 2: maximum percentage.
+#: assets/js/analysis.js:1974
+#, js-format
+msgid "%1$s%% of the sentences contain more than 20 words, which is more than the recommended maximum of %2$s%%. Try to shorten the sentences."
+msgstr ""
+
+#: assets/js/analysis.js:1982
+#: assets/js/analysis.js:1984
+#: assets/js/analysis.js:1986
+msgid "Transition words"
+msgstr ""
+
+#: assets/js/analysis.js:1982
+msgid "You are not using any transition words, but your text is short enough and probably doesn't need them."
+msgstr ""
+
+#: assets/js/analysis.js:1986
+msgid "None of the sentences contain transition words. Use some."
+msgstr ""
+
+#. translators: %s: percentage.
+#: assets/js/analysis.js:1987
+#, js-format
+msgid "Only %s%% of the sentences contain transition words, which is not enough. Use more of them."
+msgstr ""
+
+#: assets/js/analysis.js:1994
+#: assets/js/analysis.js:1995
+msgid "Passive voice"
+msgstr ""
+
+#: assets/js/analysis.js:1994
+msgid "You're using enough active voice. That's great!"
+msgstr ""
+
+#. translators: %s: percentage.
+#: assets/js/analysis.js:1995
+#, js-format
+msgid "%s%% of the sentences contain passive voice, which is more than the recommended maximum of 10%%. Try to use their active counterparts."
+msgstr ""
+
+#: assets/js/analysis.js:1999
+msgid "Not enough content"
+msgstr ""
+
+#: assets/js/analysis.js:1999
+msgid "Please add some content to enable a good analysis."
+msgstr ""
+
+#: assets/js/analysis.js:2040
+#: assets/js/analysis.js:2041
+msgid "Consecutive sentences"
+msgstr ""
+
+#: assets/js/analysis.js:2040
+msgid "There is enough variety in your sentences. That's great!"
+msgstr ""
+
+#. translators: %d: number of sentences.
+#: assets/js/analysis.js:2041
+#, js-format
+msgid "The text contains %d consecutive sentences starting with the same word. Try to mix things up!"
+msgstr ""
+
+#: assets/js/breadcrumbs-block.js:21
+msgid "Breadcrumbs (preview)"
+msgstr ""
+
+#: assets/js/breadcrumbs-block.js:22
+msgid "Section"
+msgstr ""
+
+#: assets/js/breadcrumbs-block.js:23
+msgid "This page"
+msgstr ""
+
+#: assets/js/classic.js:22
+#: assets/js/editor.js:40
+msgid "Not available"
+msgstr ""
+
+#: assets/js/classic.js:109
+#: assets/js/editor.js:276
+msgid "Problems"
+msgstr ""
+
+#: assets/js/classic.js:109
+#: assets/js/editor.js:276
+msgid "Improvements"
+msgstr ""
+
+#: assets/js/classic.js:109
+#: assets/js/editor.js:276
+msgid "Notes"
+msgstr ""
+
+#: assets/js/classic.js:109
+#: assets/js/editor.js:276
+msgid "Good results"
+msgstr ""
+
+#. translators: 1: title width in pixels, 2: number of characters.
+#: assets/js/classic.js:151
+#, js-format
+msgid "Title width: %1$d of 600 pixels. Description length: %2$d of 156 characters."
+msgstr ""
+
+#: assets/js/dashboard.js:57
+msgid "Finding the items ..."
+msgstr ""
+
+#. translators: %s: error message.
+#: assets/js/dashboard.js:62
+#, js-format
+msgid "The list of items did not load: %s."
+msgstr ""
+
+#: assets/js/dashboard.js:62
+msgid "unknown error"
+msgstr ""
+
+#. translators: 1: item number, 2: number of items.
+#: assets/js/dashboard.js:76
+#, js-format
+msgid "Analysing item %1$d of %2$d ..."
+msgstr ""
+
+#: assets/js/dashboard.js:88
+msgid "Stopped."
+msgstr ""
+
+#: assets/js/dashboard.js:88
+msgid "Done."
+msgstr ""
+
+#. translators: 1: number analysed, 2: number of items.
+#: assets/js/dashboard.js:88
+#, js-format
+msgid "%1$d of %2$d items analysed."
+msgstr ""
+
+#. translators: %d: number of items.
+#: assets/js/dashboard.js:90
+#, js-format
+msgid "%d failed."
+msgstr ""
+
+#. translators: %d: number of items.
+#: assets/js/dashboard.js:93
+#, js-format
+msgid "%d not done: select \"Analyse all content\" again to continue."
+msgstr ""
+
+#: assets/js/dashboard.js:100
+msgid "Show the new scores"
+msgstr ""
+
+#: assets/js/dashboard.js:121
+msgid "Stopping after the current item ..."
+msgstr ""
+
+#: assets/js/editor.js:278
+msgid "The analysis starts when the content loads."
+msgstr ""
+
+#: assets/js/editor.js:348
+msgid "Preview as:"
+msgstr ""
+
+#: assets/js/editor.js:351
+msgid "Mobile result"
+msgstr ""
+
+#: assets/js/editor.js:351
+msgid "Desktop result"
+msgstr ""
+
+#: assets/js/editor.js:354
+#: assets/js/editor.js:567
+msgid "Search result preview"
+msgstr ""
+
+#: assets/js/editor.js:360
+msgid "No meta description: search engines show text from the page."
+msgstr ""
+
+#: assets/js/editor.js:361
+msgid "Variables: %%title%%, %%sep%%, %%sitename%%, %%page%% and more (SEO → Settings). Empty: the template of the content type."
+msgstr ""
+
+#. translators: %d: width in pixels.
+#: assets/js/editor.js:362
+#, js-format
+msgid "Title width: %d of 600 pixels"
+msgstr ""
+
+#: assets/js/editor.js:364
+msgid "Slug"
+msgstr ""
+
+#: assets/js/editor.js:369
+msgid "The last part of the URL. When you change it on a published item, the old URL redirects to the new one."
+msgstr ""
+
+#: assets/js/editor.js:371
+msgid "Write a description of 120 to 156 characters."
+msgstr ""
+
+#. translators: %d: number of characters.
+#: assets/js/editor.js:372
+#, js-format
+msgid "Description length: %d of 156 characters"
+msgstr ""
+
+#: assets/js/editor.js:386
+msgid "Up to 4 other phrases this item can rank for. Each one gets a short analysis."
+msgstr ""
+
+#. translators: %d: number of the related keyphrase.
+#: assets/js/editor.js:390
+#, js-format
+msgid "Related keyphrase %d"
+msgstr ""
+
+#: assets/js/editor.js:394
+msgid "Analysis"
+msgstr ""
+
+#: assets/js/editor.js:399
+msgid "Maximum of 4 related keyphrases"
+msgstr ""
+
+#: assets/js/editor.js:399
+msgid "Add related keyphrase"
+msgstr ""
+
+#: assets/js/editor.js:435
+msgid "Can search engines follow the links on this item?"
+msgstr ""
+
+#: assets/js/editor.js:441
+msgid "No archive"
+msgstr ""
+
+#: assets/js/editor.js:441
+msgid "No snippet"
+msgstr ""
+
+#: assets/js/editor.js:441
+msgid "No image index"
+msgstr ""
+
+#: assets/js/editor.js:446
+msgid "Leave it empty to use the URL of this item."
+msgstr ""
+
+#: assets/js/editor.js:472
+msgid "Other items about the same words as this one. Link to them where it helps the reader."
+msgstr ""
+
+#: assets/js/editor.js:473
+msgid "Refresh suggestions"
+msgstr ""
+
+#: assets/js/editor.js:473
+msgid "Get suggestions"
+msgstr ""
+
+#: assets/js/editor.js:475
+msgid "The suggestions could not load."
+msgstr ""
+
+#: assets/js/editor.js:476
+msgid "No suggestions yet. Add more text, or rebuild the link index (SEO → Dashboard)."
+msgstr ""
+
+#: assets/js/editor.js:482
+msgid "already linked"
+msgstr ""
+
+#: assets/js/editor.js:484
+msgid "Copied"
+msgstr ""
+
+#: assets/js/editor.js:484
+msgid "Copy link"
+msgstr ""
+
+#: assets/js/editor.js:511
+msgid "Replace image"
+msgstr ""
+
+#: assets/js/editor.js:512
+msgid "Remove image"
+msgstr ""
+
+#. translators: %s: file name.
+#: assets/js/editor.js:515
+#, js-format
+msgid "Selected: %s"
+msgstr ""
+
+#: assets/js/editor.js:519
+msgid "Facebook preview"
+msgstr ""
+
+#: assets/js/editor.js:519
+msgid "X preview"
+msgstr ""
+
+#: assets/js/editor.js:520
+msgid "No image"
+msgstr ""
+
+#: assets/js/editor.js:543
+msgid "Facebook appearance"
+msgstr ""
+
+#: assets/js/editor.js:545
+msgid "Social image"
+msgstr ""
+
+#: assets/js/editor.js:545
+msgid "Empty: the featured image is used."
+msgstr ""
+
+#: assets/js/editor.js:545
+msgid "Empty: the default image (SEO → Settings) is used."
+msgstr ""
+
+#: assets/js/editor.js:548
+msgid "X appearance"
+msgstr ""
+
+#: assets/js/editor.js:550
+msgid "X image"
+msgstr ""
+
+#: assets/js/editor.js:550
+msgid "Empty: the Facebook image is used."
+msgstr ""
+
+#: assets/js/editor.js:570
+msgid "Related keyphrases"
+msgstr ""
+
+#: assets/js/editor.js:573
+msgid "Mark as cornerstone content"
+msgstr ""
+
+#: assets/js/editor.js:574
+msgid "Cornerstone content is the most important content of the site. The analysis is stricter, and the SEO dashboard shows it when it is more than 6 months old."
+msgstr ""
+
+#: assets/js/editor.js:579
+msgid "Internal linking suggestions"
+msgstr ""
+
+#: assets/js/editor.js:580
+msgid "Insights"
+msgstr ""
+
+#: assets/js/editor.js:590
+msgid "Word count:"
+msgstr ""
+
+#: assets/js/editor.js:591
+msgid "Reading time:"
+msgstr ""
+
+#: assets/js/editor.js:592
+msgid "Flesch reading ease:"
+msgstr ""
+
+#: assets/js/editor.js:592
+msgid "not available"
+msgstr ""
+
+#: assets/js/editor.js:593
+msgid "Prominent words:"
+msgstr ""
+
+#: assets/js/editor.js:593
+msgid "none yet"
+msgstr ""
+
+#: assets/js/editor.js:600
+msgid "Links to this item:"
+msgstr ""
+
+#: assets/js/editor.js:602
+msgid "not counted yet. Publish it, then rebuild the link index (SEO → Dashboard)."
+msgstr ""
+
+#. translators: %d: number of listings.
+#: assets/js/editor.js:606
+#, js-format
+msgid "%d from listings and cards"
+msgstr ""
+
+#. translators: %d: number of archive pages.
+#: assets/js/editor.js:609
+#, js-format
+msgid "%d from archive pages"
+msgstr ""
+
+#: assets/js/editor.js:612
+msgid "the header or footer menu"
+msgstr ""
+
+#. translators: 1: number of in-text links, 2: number of all links.
+#: assets/js/editor.js:614
+#, js-format
+msgid "%1$d in the text of other items, %2$d in total."
+msgstr ""
+
+#: assets/js/editor.js:616
+msgid "Rebuild the link index to count listings and menus."
+msgstr ""
+
+#: assets/js/editor.js:626
+msgid "Social"
+msgstr ""
+
+#: assets/js/editor.js:655
+msgid "Open the SEO panel"
+msgstr ""

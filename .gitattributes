@@ -1,0 +1,17 @@
+# Keep these out of "git archive" (GitHub release zips): the WordPress.org plugin needs none of them.
+/.dev export-ignore
+/.github export-ignore
+/.wordpress-org export-ignore
+/bin export-ignore
+/dist export-ignore
+/docs export-ignore
+/tests export-ignore
+/.distignore export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/CONTRIBUTING.md export-ignore
+/SECURITY.md export-ignore
+
+* text=auto eol=lf
+*.png binary
+*.zip binary

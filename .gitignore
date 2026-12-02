@@ -1,0 +1,9 @@
+# Build output
+/dist/
+# Runtime data of the throwaway test site (the compose file itself stays in git)
+/.dev/*
+!/.dev/docker-compose.yml
+# Tools
+node_modules/
+*.log
+.DS_Store

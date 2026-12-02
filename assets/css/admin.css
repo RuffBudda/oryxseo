@@ -1,0 +1,199 @@
+/* OryxSEO: editor panel, classic editor box and the SEO admin screens. Each score has a colour, a shape and a text
+   label. Text colours have a contrast of 4.5:1 or more on white: good #0a7a32, ok #8a5300, bad #b32d2e, muted #50575e,
+   accent #2271b1 (the admin blue of WordPress). The front end gets no OryxSEO CSS. */
+.oryxseo-dot { flex: none; vertical-align: -3px; margin-right: 6px; }
+.oryxseo-dot.is-good { fill: #0a7a32; }
+.oryxseo-dot.is-ok { fill: #8a5300; }
+.oryxseo-dot.is-bad { fill: #b32d2e; }
+.oryxseo-dot.is-na { stroke: #50575e; fill: none; }
+.oryxseo-dot.is-info { fill: #2271b1; }
+.oryxseo-muted { color: #50575e; }
+.oryxseo-scoreline { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; margin: 8px 0; }
+.oryxseo-scoreline strong { margin-left: 4px; }
+.oryxseo-results h3.oryxseo-group, h3.oryxseo-group { font-size: 13px; font-weight: 600; margin: 16px 0 8px; text-transform: none; }
+.oryxseo-results ul { margin: 0; padding: 0; list-style: none; }
+.oryxseo-results li { display: flex; align-items: flex-start; gap: 2px; margin: 0 0 10px; line-height: 1.45; }
+.oryxseo-results li .oryxseo-dot { margin-top: 2px; }
+.oryxseo-tabs .components-tab-panel__tabs { border-bottom: 1px solid #ddd; }
+.oryxseo-tabs .components-tab-panel__tabs-item { flex: 1; justify-content: center; }
+.oryxseo-notice { margin: 12px 16px; }
+.oryxseo-stack > * + * { margin-top: 16px; }
+.oryxseo-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.oryxseo-inline-radio .components-radio-control__group-wrapper, .oryxseo-inline-radio .components-flex { flex-direction: row !important; gap: 12px; }
+.oryxseo-google .components-base-control { margin-top: 14px; }
+
+/* Google preview */
+.oryxseo-serp { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 8px 0; font-family: Arial, sans-serif; background: #fff; }
+.oryxseo-serp.is-mobile { max-width: 360px; box-shadow: 0 1px 6px rgb(32 33 36 / .18); }
+.oryxseo-serp__site { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+.oryxseo-serp__icon { width: 26px; height: 26px; border-radius: 50%; background: #f0f6fc; color: #2271b1; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.oryxseo-serp__name { display: block; color: #202124; font-size: 14px; }
+.oryxseo-serp__url { display: block; color: #4d5156; font-size: 12px; word-break: break-all; }
+.oryxseo-serp__title { color: #1a0dab; font-size: 20px; line-height: 1.3; margin: 2px 0 3px; }
+.oryxseo-serp.is-mobile .oryxseo-serp__title { font-size: 18px; }
+.oryxseo-serp__desc { color: #4d5156; font-size: 14px; line-height: 1.58; }
+
+/* Length bars */
+.oryxseo-bar { height: 6px; background: #e2e4e7; border-radius: 3px; overflow: hidden; margin-top: 6px; }
+.oryxseo-bar span { display: block; height: 100%; }
+.oryxseo-bar span.is-good { background: #0a7a32; }
+.oryxseo-bar span.is-ok { background: #8a5300; }
+.oryxseo-bar span.is-bad { background: #b32d2e; }
+.oryxseo-bar-wrap p { margin: 4px 0 0; display: flex; align-items: center; font-size: 12px; }
+
+/* Related keyphrases, suggestions */
+.oryxseo-related { border-top: 1px solid #ddd; padding-top: 12px; margin: 12px 0; }
+.oryxseo-related .components-base-control { margin-bottom: 8px; }
+.oryxseo-suggest { margin: 12px 0 0; padding: 0; list-style: none; }
+.oryxseo-suggest li { padding: 8px 0; border-top: 1px solid #eee; }
+.oryxseo-suggest .components-button.is-link { display: block; margin-top: 4px; }
+.oryxseo-badge { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid #2271b1; color: #2271b1; font-size: 11px; border-radius: 2px; }
+
+/* Social cards */
+.oryxseo-card { border: 1px solid #dadde1; background: #f2f3f5; overflow: hidden; }
+.oryxseo-card.is-tw { border-radius: 14px; background: #fff; }
+.oryxseo-card img { display: block; width: 100%; aspect-ratio: 1.91 / 1; object-fit: cover; }
+.oryxseo-card__noimg { aspect-ratio: 1.91 / 1; display: grid; place-items: center; background: #e2e4e7; color: #50575e; }
+.oryxseo-card__body { padding: 8px 10px; }
+.oryxseo-card__host { color: #50575e; font-size: 11px; text-transform: uppercase; }
+.oryxseo-card__title { color: #1d2129; font-weight: 600; margin: 2px 0; }
+.oryxseo-card__desc { color: #50575e; font-size: 12px; }
+
+/* Admin screens */
+.oryxseo-admin table.widefat td, .oryxseo-admin table.widefat th { vertical-align: top; }
+.oryxseo-admin td code { overflow-wrap: anywhere; }
+.oryxseo-admin .oryxseo-tabsnav { margin-bottom: 16px; }
+.oryxseo-admin .oryxseo-tabsnav .nav-tab-active, .oryxseo-admin .oryxseo-tabsnav .nav-tab-active:hover { background: #fff; border-bottom-color: #fff; color: #2271b1; }
+.oryxseo-admin .nav-tab { color: #2271b1; }
+.oryxseo-admin .nav-tab:focus { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1; outline: 2px solid transparent; }
+.oryxseo-admin .form-table input.regular-text, .oryxseo-admin .form-table input.large-text { max-width: 40rem; }
+.oryxseo-admin .oryxseo-inline-form { display: inline; }
+.oryxseo-admin .oryxseo-warn { color: #8a5300; font-weight: 600; }
+.oryxseo-admin .oryxseo-bad { color: #b32d2e; font-weight: 600; }
+.column-oryxseo_seo, .column-oryxseo_readability { width: 9.5em; }
+.column-oryxseo_seo .oryxseo-dot, .column-oryxseo_readability .oryxseo-dot { vertical-align: -3px; }
+.oryxseo-sidebar .components-base-control + .components-base-control, .oryxseo-sidebar .components-base-control + .oryxseo-scoreline, .oryxseo-summary .components-base-control { margin-top: 16px; }
+.oryxseo-sidebar .components-base-control__help { margin-bottom: 0; }
+
+/* SEO dashboard. Accent #2271b1, hover background #f0f6fc. Each text colour is 4.5:1 or more on white and on #f0f6fc.
+   Status: icon shape and a text label, never colour alone. */
+.oryxseo-dash { max-width: 1400px; }
+.oryxseo-dash [hidden] { display: none !important; }
+.oryxseo-dash h2 { color: #1d2327; }
+.oryxseo-dash a:focus, .oryxseo-dash summary:focus-visible, .oryxseo-dash .button:focus, .oryxseo-dash input:focus, .oryxseo-dash .oryxseo-scroll:focus { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1; outline: 2px solid transparent; }
+.oryxseo-dash summary { cursor: pointer; color: #2271b1; }
+.oryxseo-dash summary:hover { background: #f0f6fc; }
+.oryxseo-intro { font-size: 14px; margin: 6px 0 4px; max-width: 75ch; }
+.oryxseo-action.button { min-height: 44px; display: inline-flex; align-items: center; gap: 4px; padding: 0 14px; }
+.oryxseo-action--small.button { min-height: 36px; padding: 0 10px; }
+
+/* Summary row */
+.oryxseo-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 16px 0 12px; align-items: stretch; }
+.oryxseo-tile { background: #fff; border: 1px solid #c3c4c7; padding: 16px; min-width: 0; }
+.oryxseo-dash .oryxseo-tile h2 { font-size: 14px; margin: 0 0 12px; }
+.oryxseo-tile p { margin: 0 0 10px; }
+.oryxseo-dist { display: flex; gap: 2px; height: 12px; background: #f0f0f1; margin: 0 0 10px; }
+.oryxseo-dist span { display: block; min-width: 3px; }
+.oryxseo-dist .is-good { background: #0a7a32; }
+.oryxseo-dist .is-ok { background: #8a5300; }
+.oryxseo-dist .is-bad { background: #b32d2e; }
+.oryxseo-dist .is-na { background: #8c8f94; }
+.oryxseo-legend { margin: 0; padding: 0; list-style: none; }
+.oryxseo-legend li { display: flex; align-items: center; padding: 5px 0; border-bottom: 1px solid #f0f0f1; margin: 0; }
+.oryxseo-legend li:last-child { border-bottom: 0; }
+.oryxseo-legend strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+.oryxseo-big { font-size: 32px; line-height: 1.1; color: #2271b1; }
+.oryxseo-big span { font-size: 14px; color: #50575e; }
+.oryxseo-types { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 12px; padding: 0; list-style: none; }
+.oryxseo-types li { margin: 0; }
+.oryxseo-analyse { border-top: 1px solid #f0f0f1; padding-top: 12px; }
+.oryxseo-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.oryxseo-analyse progress { width: 100%; height: 12px; accent-color: #2271b1; }
+.oryxseo-status:empty { display: none; }
+.oryxseo-note { display: flex; gap: 6px; align-items: flex-start; }
+.oryxseo-note .oryxseo-dot { margin-top: 2px; }
+.oryxseo-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.oryxseo-chip { display: inline-flex; align-items: center; margin: 0; padding: 6px 12px; background: #fff; border: 1px solid #c3c4c7; border-radius: 16px; font-size: 13px; max-width: 100%; }
+.oryxseo-chip span { overflow-wrap: anywhere; }
+
+/* Needs attention and suggestions */
+.oryxseo-section { margin: 28px 0 0; }
+.oryxseo-dash .oryxseo-section > h2 { font-size: 18px; margin: 0 0 12px; }
+.oryxseo-section > p.oryxseo-muted { margin: -6px 0 12px; }
+.oryxseo-checks { margin: 0; padding: 0; list-style: none; background: #fff; border: 1px solid #c3c4c7; }
+.oryxseo-check { margin: 0; padding: 16px 16px 16px 14px; border-top: 1px solid #dcdcde; border-left: 4px solid transparent; }
+.oryxseo-check:first-child { border-top: 0; }
+.oryxseo-check.is-bad { border-left-color: #b32d2e; }
+.oryxseo-check.is-ok { border-left-color: #8a5300; }
+.oryxseo-check.is-info { border-left-color: #2271b1; padding: 0; }
+.oryxseo-check__head { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; vertical-align: middle; }
+.oryxseo-check__head .oryxseo-dot { margin: 0; }
+.oryxseo-dash .oryxseo-check h3, .oryxseo-check__title { margin: 0; font-size: 15px; font-weight: 600; color: #1d2327; }
+.oryxseo-tag { font-size: 11px; line-height: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 0 6px; border: 1px solid currentColor; border-radius: 2px; }
+.is-bad > .oryxseo-check__head .oryxseo-tag { color: #b32d2e; }
+.is-ok > .oryxseo-check__head .oryxseo-tag { color: #8a5300; }
+.is-info .oryxseo-tag { color: #2271b1; }
+.oryxseo-count { display: inline-block; min-width: 22px; padding: 0 8px; border-radius: 11px; background: #1d2327; color: #fff; font-size: 12px; line-height: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+.oryxseo-check__text { display: block; margin: 6px 0 10px; color: #50575e; max-width: 85ch; }
+.oryxseo-check.is-info summary { display: list-item; padding: 12px 16px 12px 32px; text-indent: -16px; min-height: 44px; box-sizing: border-box; }
+.oryxseo-check.is-info summary > * { text-indent: 0; }
+.oryxseo-check.is-info summary .oryxseo-check__text { margin: 4px 0 0; }
+.oryxseo-check.is-info details[open] > summary { border-bottom: 1px solid #f0f0f1; }
+.oryxseo-check__body { padding: 12px 16px 16px 32px; }
+.oryxseo-items { margin: 0; padding: 0; list-style: none; columns: 2 340px; column-gap: 32px; }
+.oryxseo-items li { break-inside: avoid; margin: 0; padding: 4px 0; line-height: 1.5; }
+.oryxseo-items li .oryxseo-inline-form { display: inline-block; margin-left: 6px; vertical-align: middle; }
+.oryxseo-more { margin-top: 4px; }
+.oryxseo-more > summary { display: inline-block; padding: 10px 6px; font-weight: 600; min-height: 24px; }
+.oryxseo-more > summary::before { content: "▸ "; display: inline-block; }
+.oryxseo-more[open] > summary::before { content: "▾ "; }
+.oryxseo-items--more { max-height: 20rem; overflow: auto; margin-top: 4px; padding-right: 8px; }
+.oryxseo-groups { margin: 0; padding: 0; list-style: none; }
+.oryxseo-groups > li { margin: 0 0 10px; }
+.oryxseo-groups code { display: inline-block; margin-bottom: 4px; overflow-wrap: anywhere; }
+
+/* Quiet lists */
+.oryxseo-quiet { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 28px 0 0; align-items: start; }
+.oryxseo-quiet .oryxseo-tile { background: #f6f7f7; }
+.oryxseo-quiet .oryxseo-items { columns: auto; }
+.oryxseo-quiet .oryxseo-items li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding: 6px 0; border-bottom: 1px solid #dcdcde; }
+.oryxseo-quiet .oryxseo-items li:last-child { border-bottom: 0; }
+.oryxseo-quiet .oryxseo-dot { margin: 0; }
+.oryxseo-quiet .oryxseo-goodlist li { flex-wrap: nowrap; align-items: flex-start; gap: 6px; }
+.oryxseo-quiet .oryxseo-goodlist .oryxseo-dot { margin-top: 2px; }
+.oryxseo-reason { flex-basis: 100%; padding-left: 22px; color: #50575e; font-size: 13px; }
+.oryxseo-quiet .oryxseo-inline-form { margin-left: 22px; }
+.oryxseo-table > summary { font-size: 15px; font-weight: 600; padding: 12px 8px; min-height: 20px; }
+.oryxseo-scroll { max-height: 480px; overflow: auto; margin-top: 8px; }
+.oryxseo-quick ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.oryxseo-quick li { margin: 0; }
+@media (max-width: 782px) {
+	.oryxseo-check__body, .oryxseo-check.is-info summary { padding-left: 24px; }
+	.oryxseo-items { columns: 1; }
+}
+
+/* Settings screens */
+.oryxseo-narrow { max-width: 60rem; }
+.oryxseo-gap { margin-top: 2rem; }
+.oryxseo-gap-small { margin-top: 1rem; }
+.oryxseo-seps label { display: inline-block; margin: 0 1rem .5rem 0; font-size: 16px; }
+.oryxseo-var { white-space: nowrap; }
+.oryxseo-checklist { margin: 0 0 1rem; padding: 8px 12px; border: 1px solid #c3c4c7; background: #fff; max-width: 40rem; }
+.oryxseo-checklist legend { font-weight: 600; padding: 0 4px; }
+.oryxseo-titles input.large-text { min-width: 14rem; }
+.oryxseo-preview-img { display: block; margin-top: 8px; max-width: 300px; height: auto; }
+.oryxseo-offscreen { position: absolute; left: -9999px; }
+.oryxseo-col-item { width: 18%; }
+.oryxseo-col-save { width: 7rem; }
+.oryxseo-search { margin: 0 0 12px; }
+.oryxseo-admin a:focus, .oryxseo-admin .button:focus, .oryxseo-admin input:focus, .oryxseo-admin select:focus, .oryxseo-admin textarea:focus, .oryxseo-admin summary:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1; outline: 2px solid transparent; }
+
+/* Classic editor box */
+.oryxseo-classic .oryxseo-field { margin: 12px 0 4px; }
+.oryxseo-classic .oryxseo-field label { font-weight: 600; }
+.oryxseo-classic .oryxseo-serp { max-width: 600px; }
+.oryxseo-classic .oryxseo-results h4.oryxseo-group { font-size: 13px; margin: 12px 0 6px; }
+.oryxseo-details { margin: 16px 0 0; border-top: 1px solid #dcdcde; padding-top: 8px; }
+.oryxseo-details > summary { cursor: pointer; font-weight: 600; padding: 8px 0; min-height: 24px; }
+.oryxseo-details fieldset { margin: 8px 0; }
+.oryxseo-details legend { font-weight: 600; }

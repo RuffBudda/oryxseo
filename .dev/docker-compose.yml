@@ -1,0 +1,53 @@
+# Throwaway WordPress for OryxSEO development and tests.
+# Start: docker compose up -d   Stop and delete everything: docker compose down -v
+# The site listens on 127.0.0.1 only.
+name: oryxseo-dev
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+  wordpress:
+    image: ${WP_IMAGE:-wordpress:php8.4-apache}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${ORYXSEO_PORT:-8494}:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DEBUG: "1"
+    volumes:
+      - wp:/var/www/html
+      - ..:/var/www/html/wp-content/plugins/oryxseo
+  cli:
+    image: ${CLI_IMAGE:-wordpress:cli-php8.4}
+    profiles: ["cli"]
+    user: "33:33"
+    depends_on:
+      - wordpress
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      HOME: /tmp
+    volumes:
+      - wp:/var/www/html
+      - ..:/var/www/html/wp-content/plugins/oryxseo
+      - ../tests:/tests:ro
+volumes:
+  db:
+  wp:

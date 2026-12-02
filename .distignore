@@ -1,0 +1,21 @@
+# Files that are not in the release zip (bin/build-zip.sh) or on WordPress.org.
+/.dev
+/.git
+/.github
+/.wordpress-org
+/bin
+/dist
+/docs
+/node_modules
+/tests
+.distignore
+.gitattributes
+.gitignore
+.editorconfig
+CHANGELOG.md
+CONTRIBUTING.md
+README.md
+SECURITY.md
+package.json
+package-lock.json
+*.zip

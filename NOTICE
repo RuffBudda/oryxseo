@@ -1,0 +1,19 @@
+OryxSEO
+Copyright (C) 2026 Oryx Doors & Windows (Oryx Door Systems LLC), https://oryxdoors.com
+
+OryxSEO was built by and for Oryx Doors & Windows and released as open source. It is free software under the GNU
+General Public License, version 3 or (at your option) any later version. The full text is in the file LICENSE.
+
+When you copy, change or share OryxSEO, keep this notice and the copyright notices in the files, as the GNU General
+Public License requires.
+
+Third-party material
+--------------------
+
+The SEO and readability analysis (assets/js/analysis.js) follows the published rules of the analysis in the
+`yoastseo` npm package (Yoast BV, GPL-3.0). The code of OryxSEO is a new implementation. The feedback texts of the
+checks and parts of the English word lists (transition words, function words, irregular participles) come from
+that package. They are used under the GPL-3.0, the licence of OryxSEO.
+
+OryxSEO is not affiliated with or endorsed by Yoast or Newfold Digital. "Yoast" is a trademark of its owner; this
+plugin uses the name only to describe compatibility and the import of data.
