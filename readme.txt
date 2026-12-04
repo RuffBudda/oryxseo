@@ -8,11 +8,13 @@ Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-SEO without AI: SEO and readability analysis, titles, meta descriptions, schema, social cards, XML sitemaps, redirects, internal links and a data API.
+SEO for any WordPress site, no AI: SEO and readability analysis, meta titles and descriptions, schema, XML sitemaps, redirects and Yoast SEO import.
 
 == Description ==
 
-OryxSEO adds the SEO tools that a content site needs. It uses no AI. The analysis runs in your browser with fixed, published rules.
+OryxSEO is a complete SEO plugin for any WordPress site: blogs, business sites, shops and portfolios. It uses no AI. The analysis runs in your browser with fixed, published rules.
+
+OryxSEO was first made for the website of [Oryx Doors & Windows](https://oryxdoors.com). Nothing in it is tied to that site: it works with any theme and any content type, and it is free and open source under the GPL.
 
 = The SEO panel in the editor =
 
@@ -59,13 +61,21 @@ The SEO analysis and the readability analysis follow the same published rules as
 
 = Switch from Yoast SEO =
 
-OryxSEO imports the Yoast SEO data: the titles, descriptions, focus keyphrases, social data, robots settings, canonical URLs, cornerstone marks, term SEO and the settings. The import never changes the Yoast SEO data, and you can run it again. Before the import, OryxSEO already reads the Yoast SEO values of an item that has no OryxSEO value.
+Looking for an alternative to Yoast SEO? OryxSEO imports the Yoast SEO data: the titles, descriptions, focus keyphrases, social data, robots settings, canonical URLs, cornerstone marks, term SEO and the settings. The import never changes the Yoast SEO data, and you can run it again. Before the import, OryxSEO already reads the Yoast SEO values of an item that has no OryxSEO value.
 
 OryxSEO is not affiliated with or endorsed by Yoast or Newfold Digital.
 
 = Privacy =
 
 OryxSEO sends no data to the developer and has no tracking. The data API only answers requests that carry a key that you made; it sends nothing by itself. The front end gets no OryxSEO JavaScript and no OryxSEO CSS. The 404 log keeps only the path: no query string, no IP address and no browser data.
+
+= Who makes OryxSEO =
+
+OryxSEO began as the in-house SEO plugin of [Oryx Doors & Windows](https://oryxdoors.com). The company released it as open source so that every WordPress site can use it.
+
+* Developer: Abubakr Sajith, [abubakrsajith.com](https://abubakrsajith.com)
+* GitHub: [@RuffBudda](https://github.com/RuffBudda)
+* Source code, issues and contributions: [github.com/RuffBudda/oryxseo](https://github.com/RuffBudda/oryxseo)
 
 == External services ==
 

@@ -2,6 +2,8 @@
 
 OryxSEO is an SEO plugin for WordPress. It has an SEO panel in the editor, an SEO and readability analysis, the head tags, a schema graph, XML sitemaps, a redirect manager, IndexNow, an internal link index and a read-only data API. It uses no AI: the analysis runs in the browser with fixed, published rules.
 
+It was first made for the website of [Oryx Doors & Windows](https://oryxdoors.com), but nothing in it is tied to that site: it works on any WordPress site, with any theme and any content type. It also imports the data of Yoast SEO.
+
 ![The SEO panel in the block editor](.wordpress-org/screenshot-1.png)
 
 ## Features
@@ -120,4 +122,4 @@ GPL-3.0-or-later. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ## Credits
 
-OryxSEO was built by and for [Oryx Doors & Windows](https://oryxdoors.com) (Oryx Door Systems LLC) and released as open source. The feedback texts and some word lists of the analysis come from the `yoastseo` package (GPL-3.0); see [NOTICE](NOTICE). Keep the copyright notices when you copy or change the code.
+OryxSEO was built by and for [Oryx Doors & Windows](https://oryxdoors.com) (Oryx Door Systems LLC) and released as open source. Developer: Abubakr Sajith ([abubakrsajith.com](https://abubakrsajith.com), GitHub [@RuffBudda](https://github.com/RuffBudda)). The feedback texts and some word lists of the analysis come from the `yoastseo` package (GPL-3.0); see [NOTICE](NOTICE). Keep the copyright notices when you copy or change the code.
