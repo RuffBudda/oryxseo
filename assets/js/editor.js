@@ -28,6 +28,9 @@
 	const pkg = Object.assign({}, wp.editPost || {}, wp.editor || {});
 	const PluginSidebar = pkg.PluginSidebar;
 	const PluginSidebarMoreMenuItem = pkg.PluginSidebarMoreMenuItem;
+	/* The oryx head of the admin menu (includes/dashboard.php), in the colour of the editor toolbar. */
+	const ICON = el('svg', { xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 20 20', width: 24, height: 24, 'aria-hidden': true, focusable: false },
+		el('path', { fill: 'currentColor', d: 'M4.1.2L8.5 8.3h3L15.9.2l.4.2-3.6 8.5c.3.2.5.5.7.8 1-.5 2.3-.9 3.3-.9.2 0 .3.3.1.4-.8.8-2 1.6-3.2 2.1l-1.2 6.6c-.2 1.2-1.4 1.9-2.4 1.9s-2.2-.7-2.4-1.9L6.4 11.3C5.2 10.8 4 10 3.2 9.2c-.2-.1-.1-.4.1-.4 1 0 2.3.4 3.3.9.2-.3.4-.6.7-.8L3.7.4l.4-.2z' }));
 	const PluginDocumentSettingPanel = pkg.PluginDocumentSettingPanel;
 	const MediaUpload = wp.blockEditor && wp.blockEditor.MediaUpload;
 	const MediaUploadCheck = (wp.blockEditor && wp.blockEditor.MediaUploadCheck) || Fragment;
@@ -619,8 +622,8 @@
 	function Sidebar() {
 		const state = useSelect(function (select) { return select(STORE).all(); }, []);
 		return el(Fragment, null,
-			PluginSidebarMoreMenuItem ? el(PluginSidebarMoreMenuItem, { target: 'oryxseo-sidebar', icon: 'chart-line' }, __('SEO', 'oryxseo')) : null,
-			el(PluginSidebar, { name: 'oryxseo-sidebar', title: __('SEO', 'oryxseo'), icon: 'chart-line', className: 'oryxseo-sidebar' },
+			PluginSidebarMoreMenuItem ? el(PluginSidebarMoreMenuItem, { target: 'oryxseo-sidebar', icon: ICON }, __('SEO', 'oryxseo')) : null,
+			el(PluginSidebar, { name: 'oryxseo-sidebar', title: __('SEO', 'oryxseo'), icon: ICON, className: 'oryxseo-sidebar' },
 				el(C.TabPanel, {
 					className: 'oryxseo-tabs',
 					tabs: [{ name: 'seo', title: __('SEO', 'oryxseo') }, { name: 'readability', title: __('Readability', 'oryxseo') }, { name: 'social', title: __('Social', 'oryxseo') }],
@@ -656,7 +659,7 @@
 	}
 
 	wp.plugins.registerPlugin('oryxseo', {
-		icon: 'chart-line',
+		icon: ICON,
 		render: function () {
 			return el(Fragment, null, el(Runner), el(Sidebar), PluginDocumentSettingPanel ? el(Summary) : null);
 		},
