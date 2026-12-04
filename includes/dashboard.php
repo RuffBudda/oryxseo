@@ -10,10 +10,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/*
+ * The menu icon: an oryx head, as a 20 x 20 SVG. WordPress paints a base64 SVG in the colours of the admin colour
+ * scheme. To change it, decode the base64 part: one black path in a viewBox of 0 0 20 20.
+ */
+const ORYXSEO_MENU_ICON = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PHBhdGggZmlsbD0iYmxhY2siIGQ9Ik00LjEuMkw4LjUgOC4zaDNMMTUuOS4ybC40LjItMy42IDguNWMuMy4yLjUuNS43LjggMS0uNSAyLjMtLjkgMy4zLS45LjIgMCAuMy4zLjEuNC0uOC44LTIgMS42LTMuMiAyLjFsLTEuMiA2LjZjLS4yIDEuMi0xLjQgMS45LTIuNCAxLjlzLTIuMi0uNy0yLjQtMS45TDYuNCAxMS4zQzUuMiAxMC44IDQgMTAgMy4yIDkuMmMtLjItLjEtLjEtLjQuMS0uNCAxIDAgMi4zLjQgMy4zLjkuMi0uMy40LS42LjctLjhMMy43LjRsLjQtLjJ6Ii8+PC9zdmc+Cg==';
+
 add_action(
 	'admin_menu',
 	static function () {
-		add_menu_page( __( 'SEO', 'oryxseo' ), __( 'SEO', 'oryxseo' ), oryxseo_cap( 'edit' ), 'oryxseo', 'oryxseo_dashboard_page', 'dashicons-chart-line', 79 );
+		add_menu_page( __( 'SEO', 'oryxseo' ), __( 'SEO', 'oryxseo' ), oryxseo_cap( 'edit' ), 'oryxseo', 'oryxseo_dashboard_page', ORYXSEO_MENU_ICON, 79 );
 		add_submenu_page( 'oryxseo', __( 'SEO dashboard', 'oryxseo' ), __( 'Dashboard', 'oryxseo' ), oryxseo_cap( 'edit' ), 'oryxseo', 'oryxseo_dashboard_page' );
 		add_submenu_page( 'oryxseo', __( 'Redirects', 'oryxseo' ), __( 'Redirects', 'oryxseo' ), oryxseo_cap( 'redirects' ), 'oryxseo-redirects', 'oryxseo_redirects_page' );
 		add_submenu_page( 'oryxseo', __( 'SEO settings', 'oryxseo' ), __( 'Settings', 'oryxseo' ), oryxseo_cap( 'settings' ), 'oryxseo-settings', 'oryxseo_settings_page' );
