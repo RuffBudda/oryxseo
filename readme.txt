@@ -1,5 +1,5 @@
 === OryxSEO ===
-Contributors: oryxdoors
+Contributors: ruffbudda
 Tags: seo, xml sitemap, schema, redirects, meta description
 Requires at least: 6.5
 Tested up to: 7.1
